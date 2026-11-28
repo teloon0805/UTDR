@@ -86,3 +86,13 @@ python scripts/plot_grayscale.py
 ```powershell
 python scripts/plot_decision_boundary.py
 ```
+
+## 特征变换教学图
+
+[从两个输入到差异特征](../assets/images/feature-transform.png)沿用四个交错分布的教学样本，展示手工设计的 `u = |x1 - x2|` 怎样改变表示。右图中同类的两个样本在 u 轴上重合，标注了每处样本数量。真实标签保持不变。
+
+生成代码见 [plot_feature_transform.py](../scripts/plot_feature_transform.py)，依赖与中文字体要求同上。
+
+```powershell
+python scripts/plot_feature_transform.py
+```
