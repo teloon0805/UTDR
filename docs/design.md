@@ -72,3 +72,17 @@ python scripts/plot_feature_model.py
 ```powershell
 python scripts/plot_grayscale.py
 ```
+
+## 决策边界教学图
+
+[两组样本分布](../assets/images/linear-boundary.png)用深海蓝圆点与青蓝菱形表示两种真实类别。左图画出可分开样本的一条直线，右图保留为课堂观察题，属于人工构造的教学数据。
+
+[左图读图示意](../assets/images/boundary-reading.png)进一步区分真实标签与模型预测区域，并加入真实类别未知的新样本，帮助理解如何按规则作出预测。
+
+[同类连线图](../assets/images/boundary-crossing.png)连接两对同类样本，显示线段在中间相交，辅助理解为什么单一直线无法把交错分布的两类完全分开。图中两条连线是几何辅助线，分别用实线与虚线区分。
+
+生成代码见 [plot_decision_boundary.py](../scripts/plot_decision_boundary.py)，依赖与中文字体要求同上。
+
+```powershell
+python scripts/plot_decision_boundary.py
+```
