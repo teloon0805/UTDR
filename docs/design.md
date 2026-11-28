@@ -52,3 +52,23 @@
 ```powershell
 python scripts/plot_parameter_loss.py
 ```
+
+## 特征、权重与偏置示意图
+
+[双输入线性打分模型](../assets/images/feature-model.png)展示 `z = w1*x1 + w2*x2 + b` 的计算关系，沿用海洋蓝配色。输入特征由样本提供，权重和偏置是训练学习的参数，输出为分数。
+
+生成代码见 [plot_feature_model.py](../scripts/plot_feature_model.py)，依赖与中文字体要求同上。
+
+```powershell
+python scripts/plot_feature_model.py
+```
+
+## 灰度像素示意图
+
+[灰度与数值](../assets/images/grayscale-values.png)用五个被放大的像素展示常见 8 位灰度值与明暗的对应关系。背景与说明文字沿用海洋蓝配色，像素区域按对应数值显示真实灰度。
+
+生成代码见 [plot_grayscale.py](../scripts/plot_grayscale.py)，依赖与中文字体要求同上。
+
+```powershell
+python scripts/plot_grayscale.py
+```
