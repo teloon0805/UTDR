@@ -32,6 +32,8 @@
 
 [前向计算笔记](machine_learning/hidden_features_relu.md)把输入连到概率和损失；新的[反向传播笔记](machine_learning/backpropagation.md)用两段计算，继续看损失怎样与前面的参数联系起来。现在的材料仍是课堂示意，独立训练实验还没有开始。
 
+当前属于第 1 阶段“训练基础”。接下来按[两个理论小节与一个教学实验](docs/learning-guide.md)收尾，再进入图像分类与识别，把概念与实际运行结果一起学。
+
 <a id="focus"></a>
 
 ## 我想研究的：从看见到认出
