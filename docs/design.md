@@ -106,3 +106,13 @@ python scripts/plot_feature_transform.py
 ```powershell
 python scripts/plot_classifier_forward.py
 ```
+
+## 链式法则教学图
+
+[两段计算的局部变化率](../assets/images/chain-rule.png)使用 `h = 2w`、`L = (h - 6)²`，在 w=2 处展示变化率如何相乘得到参数梯度。图中的损失值、局部变化率和最终梯度分别标注，未执行参数更新。
+
+生成代码见 [plot_chain_rule.py](../scripts/plot_chain_rule.py)，依赖与中文字体要求同上。
+
+```powershell
+python scripts/plot_chain_rule.py
+```
