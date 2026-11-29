@@ -96,3 +96,13 @@ python scripts/plot_decision_boundary.py
 ```powershell
 python scripts/plot_feature_transform.py
 ```
+
+## 小型分类器的前向计算
+
+[隐藏特征到分类输出](../assets/images/classifier-forward.png)沿用输入 (0, 1)，标出两个 ReLU 单元、输出分数和类别概率。隐藏层和输出层均采用讲解时手工设置的参数，未运行模型训练。
+
+生成代码见 [plot_classifier_forward.py](../scripts/plot_classifier_forward.py)，依赖与中文字体要求同上。
+
+```powershell
+python scripts/plot_classifier_forward.py
+```
