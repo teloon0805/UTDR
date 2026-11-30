@@ -8,6 +8,7 @@
 <p align="center">
   <a href="#focus">研究兴趣</a> ·
   <a href="#route">学习路线</a> ·
+  <a href="#yolov5">YOLOv5 阅读</a> ·
   <a href="#journal">学习日志</a> ·
   <a href="#resources">资料与目录</a> ·
   <a href="#results">成果与总结</a>
@@ -28,11 +29,30 @@
 *最近记录 2026-11-30 · 8 篇笔记*
 <!-- LEARNING:SUMMARY:END -->
 
-目前进入**第一次教学训练**。我回答了一批 3 个样本、每份 2 个特征的输入形状是 (3, 2)。随后由助手准备并运行了四点分类器：200 次更新后，四点平均损失从 0.3133 降到 0.1013，训练准确率始终为 100%。
+目前一边复查**第一次教学训练**，一边开始阅读 **YOLOv5 推理源码**。今天从数据加载器的五个返回值读到模型推理与 NMS，又追问了 `with`、张量扩维、卷积核和 `pred` 的数据形状。[目标检测笔记](object_detection/README.md)按六个主题整理这些问题，实际 YOLOv5 检测运行与学习者复述仍待核对。
 
 [实验报告](machine_learning/experiments/01_four_points/README.md)保存了代码、实际曲线、第一步梯度与参数快照，以及训练后权重。初始化已经能分对四个点，这份记录用于理解优化过程。接下来重点读懂关键代码，再用自己的话解释结果。
 
-当前属于第 1 阶段“训练基础”的收尾：已进入[教学实验](docs/learning-guide.md)，独立训练与新数据评价仍留在后续学习中。
+训练基础仍在收尾，源码阅读按遇到的问题同步推进。此前四点教学实验由助手运行，平均损失从 0.3133 降到 0.1013，训练准确率始终为 100%；独立训练与新数据评价仍留在后续学习中。[查看学习路线与当前状态](docs/learning-guide.md)。
+
+<a id="yolov5"></a>
+
+## 正在阅读：YOLOv5 怎样完成一次检测
+
+**来源说明：当前目标检测学习基于 Ultralytics 的 [YOLOv5 原项目](https://github.com/ultralytics/yolov5)。** 本地阅读的是 v7.0 发布提交 [`915bbf2`](https://github.com/ultralytics/yolov5/commit/915bbf294bb74c859f0b41f1c23bc395014ea679)，源码发布日期为 2022-11-22。UTDR 用于记录学习过程；模型与推理实现来自上游，源码摘录的来源、固定版本链接与许可见[说明](object_detection/yolov5/source.md)。
+
+| 这次追问的问题 | 阅读入口 |
+| --- | --- |
+| `path、im、im0s、vid_cap、s` 分别是什么？ | [数据加载器返回值](object_detection/yolov5/01-data-loader.md) |
+| 什么是张量，为什么归一化，`im[None]` 是什么？ | [张量与预处理](object_detection/yolov5/02-tensor-preprocessing.md) |
+| `with` 怎样调用计时对象？ | [上下文管理与 Profile](object_detection/yolov5/03-with-and-profile.md) |
+| 为什么做卷积，卷积核由谁确定？ | [卷积、特征与训练](object_detection/yolov5/04-convolution-and-training.md) |
+| 模型输出后为什么还要 NMS？ | [推理与候选框筛选](object_detection/yolov5/05-inference-and-nms.md) |
+| `5 + 类别数量` 是什么，返回的是数据还是形状？ | [pred 的内容与形状](object_detection/yolov5/06-prediction-shape.md) |
+
+当前记录来自逐段问答和源码核对，没有把讲解示例当作 YOLOv5 实验结果。下一步先观察实际 `pred` 的类型与形状，再继续读坐标还原、绘框和保存。
+
+[按顺序阅读](object_detection/README.md) · [回看今天的提问过程](journal/2026/2026-11-30.md) · [后续记录方式](docs/maintenance.md)
 
 <a id="focus"></a>
 
@@ -97,7 +117,7 @@
 
 ### 把对象放回完整画面
 
-有了分类基础，再学习目标框、标注和检测结果的含义。在公开民用海洋观测图像中，分别观察漏掉的对象、认错的类别和不合适的位置框。需要像素轮廓时，再进一步了解分割。
+现在已经从 YOLOv5 推理代码开始接触目标框和检测结果，遇到张量、卷积等基础问题就停下来补充。后续会在公开民用海洋观测图像中，分别观察漏掉的对象、认错的类别和不合适的位置框。需要像素轮廓时，再进一步了解分割。
 
 这一阶段的成果会同时展示原图、标注和预测结果，并写清评价条件。现在还没有开始这部分实验。
 
@@ -122,7 +142,7 @@ AI 可以帮我写辅助代码、解释报错和整理表达。我需要自己�
 ## 学习日志
 
 <!-- LEARNING:RECENT:START -->
-- 2026-11-30 · [从数据形状到第一次教学训练](journal/2026/2026-11-30.md)
+- 2026-11-30 · [教学训练与 YOLOv5 推理源码阅读](journal/2026/2026-11-30.md)
 - 2026-11-29 · [从决策边界读图到神经网络计算](journal/2026/2026-11-29.md)
 - 2026-11-28 · [复习：分数、概率与交叉熵](journal/2026/2026-11-28.md)
 <!-- LEARNING:RECENT:END -->
@@ -160,6 +180,7 @@ python scripts/new_entry.py --refresh
 | --- | --- |
 | [《动手学深度学习》中文版](https://zh.d2l.ai/) | 主教材，按当前主题选择基础、数学与图像章节 |
 | [PyTorch 基础教程](https://docs.pytorch.org/tutorials/beginner/basics/intro.html) | 开始神经网络实验时，对照理解数据和训练过程 |
+| [Ultralytics YOLOv5](https://github.com/ultralytics/yolov5) | 当前 `detect.py` 推理源码阅读的来源；[版本与许可说明](object_detection/yolov5/source.md) |
 | [TorchVision 检测教程](https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html) | 分类基础之后再读，先认识标注和输出的结构 |
 | [MBARI · FathomNet](https://www.mbari.org/data/fathomnet/) | 后续调查海洋生物图像与标注的入口，尚未选定实验数据 |
 
@@ -174,6 +195,7 @@ python scripts/new_entry.py --refresh
 | [python_basic](python_basic/README.md) | 早期 Python 练习，遇到语法问题时回查 |
 | [numpy_basic](numpy_basic/README.md) | 图像数组、索引与裁剪示例 |
 | [machine_learning](machine_learning/README.md) | 理论学习与已有读书笔记 |
+| [object_detection](object_detection/README.md) | YOLOv5 源码阅读、张量、卷积与检测输出笔记 |
 | [showcase](showcase/README.md) | 有证据的阶段成果与总结 |
 | [templates](templates/daily.md) | 每日笔记和[实验报告模板](templates/result.md) |
 
