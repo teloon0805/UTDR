@@ -1,0 +1,225 @@
+{
+  "purpose": "Assistant-run teaching demonstration; no generalization evaluation.",
+  "environment": {
+    "python": "3.13.0",
+    "torch": "2.11.0+cpu",
+    "matplotlib": "3.10.8",
+    "device": "cpu"
+  },
+  "configuration": {
+    "steps": 200,
+    "learning_rate": 0.1,
+    "batch_size": 4,
+    "optimizer": "SGD",
+    "momentum": 0,
+    "weight_decay": 0,
+    "seed": 0,
+    "initialization": "manual classroom parameters"
+  },
+  "inputs": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      1.0,
+      0.0
+    ]
+  ],
+  "targets": [
+    0,
+    0,
+    1,
+    1
+  ],
+  "shapes": {
+    "inputs": [
+      4,
+      2
+    ],
+    "hidden_features": [
+      4,
+      2
+    ],
+    "scores": [
+      4,
+      1
+    ],
+    "targets": [
+      4,
+      1
+    ]
+  },
+  "parameter_count": 9,
+  "initial": {
+    "loss": 0.3132617175579071,
+    "accuracy": 1.0,
+    "mean_true_probability": 0.7310585975646973,
+    "p_B": [
+      0.2689414322376251,
+      0.2689414322376251,
+      0.7310585975646973,
+      0.7310585975646973
+    ],
+    "predictions": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "first_update": {
+    "before": {
+      "hidden.weight": [
+        [
+          1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ],
+      "hidden.bias": [
+        0.0,
+        0.0
+      ],
+      "output.weight": [
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "output.bias": [
+        -1.0
+      ]
+    },
+    "gradients": {
+      "hidden.weight": [
+        [
+          -0.13447070121765137,
+          0.0
+        ],
+        [
+          0.0,
+          -0.13447070121765137
+        ]
+      ],
+      "hidden.bias": [
+        -0.13447070121765137,
+        -0.13447070121765137
+      ],
+      "output.weight": [
+        [
+          -0.06723535060882568,
+          -0.06723535060882568
+        ]
+      ],
+      "output.bias": [
+        1.4901161193847656e-08
+      ]
+    },
+    "after_backward": {
+      "hidden.weight": [
+        [
+          1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ],
+      "hidden.bias": [
+        0.0,
+        0.0
+      ],
+      "output.weight": [
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "output.bias": [
+        -1.0
+      ]
+    },
+    "parameters_unchanged_after_backward": true,
+    "after_step": {
+      "hidden.weight": [
+        [
+          1.0134470462799072,
+          -1.0
+        ],
+        [
+          -1.0,
+          1.0134470462799072
+        ]
+      ],
+      "hidden.bias": [
+        0.013447070494294167,
+        0.013447070494294167
+      ],
+      "output.weight": [
+        [
+          2.006723642349243,
+          2.006723642349243
+        ]
+      ],
+      "output.bias": [
+        -1.0
+      ]
+    }
+  },
+  "final": {
+    "loss": 0.10132327675819397,
+    "accuracy": 1.0,
+    "mean_true_probability": 0.904586911201477,
+    "p_B": [
+      0.13586533069610596,
+      0.13767145574092865,
+      0.945942223072052,
+      0.945942223072052
+    ],
+    "predictions": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "final_parameters": {
+    "hidden.weight": [
+      [
+        1.6969465017318726,
+        -1.6940535306930542
+      ],
+      [
+        -1.6940535306930542,
+        1.6969465017318726
+      ]
+    ],
+    "hidden.bias": [
+      -0.00013863202184438705,
+      -0.00013863202184438705
+    ],
+    "output.weight": [
+      [
+        2.777092695236206,
+        2.777092695236206
+      ]
+    ],
+    "output.bias": [
+      -1.8500643968582153
+    ]
+  },
+  "checkpoint_reload_max_abs_score_difference": 0.0
+}

@@ -73,3 +73,5 @@
 继续在完整小模型中对照各参数梯度与更新结果，再用实际输出复查这些局部变化关系。
 
 [前向计算主题笔记](hidden_features_relu.md) · [绘图源代码](../scripts/plot_chain_rule.py)
+
+第一步实际梯度与参数更新已保存于[四点教学实验](experiments/01_four_points/README.md)，可对照 backward 前后的参数快照与 optimizer.step 后的数值。

@@ -126,3 +126,9 @@ python scripts/plot_chain_rule.py
 ```powershell
 python scripts/plot_batch_shapes.py
 ```
+
+## 实际教学训练曲线
+
+[四点教学训练曲线](../machine_learning/experiments/01_four_points/results/training-curves.png)读取实际保存的 CSV，分别展示平均损失与训练准确率。沿用海洋蓝配色，完整保留中间波动。
+
+数据来自助手执行的教学训练，全部四点用于训练。图的生成代码为 [plot_results.py](../machine_learning/experiments/01_four_points/plot_results.py)，配置与原始结果见[实验报告](../machine_learning/experiments/01_four_points/README.md)。
