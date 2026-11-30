@@ -29,7 +29,7 @@
 *最近记录 2026-11-30 · 8 篇笔记*
 <!-- LEARNING:SUMMARY:END -->
 
-目前一边复查**训练基础**，一边阅读 **YOLOv5 推理源码**。[目标检测笔记](object_detection/README.md)已整理数据加载、张量预处理、卷积和检测输出等主题，当前读到 NMS 后按图片遍历，以及 `seen` 累计计数与平均耗时。
+目前一边复查**训练基础**，一边阅读 **YOLOv5 推理源码**。[目标检测笔记](object_detection/README.md)已整理数据加载、张量预处理、卷积和检测输出等主题，当前读到 NMS 后按图片遍历，并按输入类型取得路径、原图和帧标记。
 
 四点[教学实验](machine_learning/experiments/01_four_points/README.md)已由助手准备并运行，接下来读懂核心代码、解释实际结果，再尝试自己的运行与设置对照。独立训练与实际 YOLOv5 检测运行仍待开展。[查看学习路线与当前状态](docs/learning-guide.md)
 
@@ -48,6 +48,7 @@
 | 模型输出后为什么还要 NMS？ | [推理与候选框筛选](object_detection/yolov5/05-inference-and-nms.md) |
 | `5 + 类别数量` 是什么，返回的是数据还是形状？ | [pred 的内容与形状](object_detection/yolov5/06-prediction-shape.md) |
 | `enumerate(pred)` 和 `seen` 怎样记录图片序号与累计数量？ | [按图片遍历与计数](object_detection/yolov5/07-enumerate.md) |
+| `if webcam` 中为什么用 `[i]`，copy 与 getattr 是什么？ | [取得当前原图与帧标记](object_detection/yolov5/08-source-image-and-frame.md) |
 
 当前记录来自逐段问答和源码核对，没有把讲解示例当作 YOLOv5 实验结果。下一步先观察实际 `pred` 的类型与形状，再继续读坐标还原、绘框和保存。
 
