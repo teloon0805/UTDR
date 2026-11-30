@@ -116,3 +116,13 @@ python scripts/plot_classifier_forward.py
 ```powershell
 python scripts/plot_chain_rule.py
 ```
+
+## 批次数组形状教学图
+
+[输入、概率与标签的形状](../assets/images/batch-shapes.png)沿用四点例子，逐行对应输入、B 的预测概率和真实标签。此处为每个样本输出一个 B 概率，标签按 A=0、B=1 存成一列，因此两者均为 (4, 1)。这些形状是本例的数据安排。
+
+生成代码见 [plot_batch_shapes.py](../scripts/plot_batch_shapes.py)，依赖与中文字体要求同上。概率仍来自手工设置参数的前向计算。
+
+```powershell
+python scripts/plot_batch_shapes.py
+```
