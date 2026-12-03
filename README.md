@@ -29,7 +29,7 @@
 *最近记录 2026-12-03 · 9 篇笔记*
 <!-- LEARNING:SUMMARY:END -->
 
-目前一边复查**训练基础**，一边阅读 **YOLOv5 推理源码**。[目标检测笔记](object_detection/README.md)已整理数据加载、张量预处理、卷积和检测输出等主题。当前复习 `if webcam` 判断的意义：从不同加载器的数据结构中取得当前一张完整原图，理解核对后再继续坐标还原。
+目前一边复查**训练基础**，一边阅读 **YOLOv5 推理源码**。[目标检测笔记](object_detection/README.md)已整理数据加载、张量预处理、卷积和检测输出等主题。本轮继续讲解保存路径、输入尺寸、框坐标归一化和绘图准备；前面数据结构问题的独立复述仍待核对。
 
 四点[教学实验](machine_learning/experiments/01_four_points/README.md)已由助手准备并运行，接下来读懂核心代码、解释实际结果，再尝试自己的运行与设置对照。独立训练与实际 YOLOv5 检测运行仍待开展。[查看学习路线与当前状态](docs/learning-guide.md)
 
@@ -49,6 +49,7 @@
 | `5 + 类别数量` 是什么，返回的是数据还是形状？ | [pred 的内容与形状](object_detection/yolov5/06-prediction-shape.md) |
 | `enumerate(pred)` 和 `seen` 怎样记录图片序号与累计数量？ | [按图片遍历与计数](object_detection/yolov5/07-enumerate.md) |
 | `if webcam` 中为什么用 `[i]`，copy 与 getattr 是什么？ | [取得当前原图与帧标记](object_detection/yolov5/08-source-image-and-frame.md) |
+| 保存路径怎样拼接，gn 和 Annotator 有什么用途？ | [路径、尺寸与绘图准备](object_detection/yolov5/09-save-paths-and-annotation.md) |
 
 当前记录来自逐段问答和源码核对，没有把讲解示例当作 YOLOv5 实验结果。下一步先观察实际 `pred` 的类型与形状，再继续读坐标还原、绘框和保存。
 
@@ -142,7 +143,7 @@ AI 可以帮我写辅助代码、解释报错和整理表达。我需要自己�
 ## 学习日志
 
 <!-- LEARNING:RECENT:START -->
-- 2026-12-03 · [为什么取得原图时要判断 webcam](journal/2026/2026-12-03.md)
+- 2026-12-03 · [原图提取、保存路径与绘图准备](journal/2026/2026-12-03.md)
 - 2026-11-30 · [教学训练与 YOLOv5 推理源码阅读](journal/2026/2026-11-30.md)
 - 2026-11-29 · [从决策边界读图到神经网络计算](journal/2026/2026-11-29.md)
 <!-- LEARNING:RECENT:END -->
