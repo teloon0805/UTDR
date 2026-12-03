@@ -60,6 +60,27 @@ txt_path = str(save_dir / 'labels' / p.stem) + ('' if dataset.mode == 'image' el
 
 `txt_path` 此时还没有 `.txt` 扩展名，后面写文件时再通过 `f'{txt_path}.txt'` 补上。视频不同帧使用不同标签文件名。
 
+### 只使用基础路径会重复吗
+
+单独写这一行时：
+
+```python
+txt_path = str(save_dir / 'labels' / p.stem)
+```
+
+处理同一个视频时，`p.stem` 不变，所以不同帧确实得到相同的基础路径。之前拆开的代码还有后续步骤：
+
+```python
+if dataset.mode != 'image':
+    txt_path += f'_{frame}'
+```
+
+例如视频 `fish.mp4` 的基础路径一直是 `labels/fish`，再追加编号得到 `labels/fish_1`、`labels/fish_2`，最后写入 `fish_1.txt`、`fish_2.txt`。[frame 的具体含义](08-source-image-and-frame.md)是用于区分画面的整数计数。
+
+图片模式通常按不同文件名区分：`cat.jpg` 对应 `cat.txt`，`dog.jpg` 对应 `dog.txt`。同一张图片检测到多个目标时，则有意将多个目标写在同一标签文件的不同数据行中；上游用 `open(..., 'a')` 追加写入。
+
+此命名方式不保证所有输入都唯一。例如 `images/cat.jpg`、`other/cat.jpg` 或 `images/cat.png` 的 `stem` 都是 `cat`，在同一输出目录会得到相同的标签路径，追加写入时可能混在一起。这里说明实际实现的范围，本轮未修改命名代码。
+
 ## 日志中的模型输入尺寸
 
 ```python
@@ -76,6 +97,35 @@ s += '%gx%g ' % im.shape[2:]
 `im.shape[2:]` 从索引 2 取到末尾，得到 `(640, 640)`。两个 `%g` 分别填入高度与宽度，`x` 是中间的分隔字符，生成字符串 `"640x640 "`，再追加到日志 `s`。
 
 这里记录模型输入尺寸。原图 `im0` 的尺寸可能不同。
+
+### 第三个百分号是什么意思
+
+```python
+'%gx%g ' % (480, 640)
+```
+
+这三处 `%` 分别位于：
+
+```text
+引号内：%g  x  %g  空格
+         ↑      ↑
+       第一个  第二个：都是数字占位符
+
+引号外：% (480, 640)
+         ↑
+       第三个：字符串格式化运算符
+```
+
+引号外的 `%` 把右侧两个数按顺序填入左侧两个 `%g`，结果为 `"480x640 "`。`g` 指一般数字格式，`x` 是普通字符。
+
+对这里的整数高宽，可用更直观的 f 字符串表示：
+
+```python
+height, width = im.shape[2:]
+s += f'{height}x{width} '
+```
+
+这里讨论的是字符串左侧的 `%` 格式化操作；例如 `7 % 3` 这种数值表达式中的 `%` 则表示求余。
 
 ## gn：按原图尺寸归一化框坐标
 
@@ -135,3 +185,5 @@ annotator = Annotator(im0, line_width=line_thickness, example=str(names))
 上游实现见固定版本的 [detect.py](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L144-L176)、[Annotator](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/utils/plots.py#L71-L114) 和[坐标格式转换](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/utils/general.py#L750-L757)。
 
 2026-12-03 已运行不加载模型的路径和 PyTorch 数值示例，核对 `.name`、`.stem`、标签主体、尺寸字符串、`gn` 与坐标归一化结果。路径层级展示采用 `/`，浮点结果显示到三位小数。未执行真实检测、标签写入、目标裁剪或绘框，数字是教学示例，学习者独立复述仍待核对。
+
+2026-12-04 又运行了只计算字符串的示例，核对同一视频的基础路径、两个帧号后缀、相同 stem 的路径冲突，以及 `%` 和 f 字符串在尺寸 `(480, 640)` 下的输出。未创建检测标签文件。[当天复习记录](../../journal/2026/2026-12-04.md)。
