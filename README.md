@@ -26,10 +26,10 @@
 ## 现在走到哪里了
 
 <!-- LEARNING:SUMMARY:START -->
-*最近记录 2026-12-05 · 11 篇笔记*
+*最近记录 2026-12-06 · 12 篇笔记*
 <!-- LEARNING:SUMMARY:END -->
 
-目前一边复查**训练基础**，一边阅读 **YOLOv5 推理源码**。[目标检测笔记](object_detection/README.md)已讲解到框坐标还原、类别统计、逐框写标签、绘制与裁剪。已用合成框核对关键计算；学习者独立复述和实际检测仍待完成。
+目前一边复查**训练基础**，一边阅读 **YOLOv5 推理源码**。学习者反馈上一轮大段讲解基本没看懂，现在改为一次一个小知识点，从[框坐标怎样回到原图](object_detection/yolov5/10a-rescale-boxes-slowly.md)重新讲起。后续语法问题保留清单，按理解情况逐步展开。
 
 四点[教学实验](machine_learning/experiments/01_four_points/README.md)已由助手准备并运行，接下来读懂核心代码、解释实际结果，再尝试自己的运行与设置对照。独立训练与实际 YOLOv5 检测运行仍待开展。[查看学习路线与当前状态](docs/learning-guide.md)
 
@@ -52,9 +52,9 @@
 | 保存路径怎样拼接，gn 和 Annotator 有什么用途？ | [路径、尺寸与绘图准备](object_detection/yolov5/09-save-paths-and-annotation.md) |
 | 每个检测框怎样还原、写标签、绘制与裁剪？ | [逐框处理检测结果](object_detection/yolov5/10-process-detections.md) |
 
-当前记录来自逐段问答、源码核对和小型计算，没有把讲解示例当作 YOLOv5 实验结果。下一步核对学习者解释，继续阅读绘图结果如何显示、保存完整图片或视频，再安排实际输入运行。
+当前记录来自问答、源码核对和小型计算，没有把讲解示例当作 YOLOv5 实验结果。先解决当前理解卡点，再根据反馈继续，不将已有讲解篇数当作掌握程度。
 
-[按顺序阅读](object_detection/README.md) · [回看最近的提问过程](journal/2026/2026-12-05.md) · [后续记录方式](docs/maintenance.md)
+[按顺序阅读](object_detection/README.md) · [回看最近的提问过程](journal/2026/2026-12-06.md) · [后续记录方式](docs/maintenance.md)
 
 <a id="focus"></a>
 
@@ -144,9 +144,9 @@ AI 可以帮我写辅助代码、解释报错和整理表达。我需要自己�
 ## 学习日志
 
 <!-- LEARNING:RECENT:START -->
+- 2026-12-06 · [基础薄弱的反馈与慢速重学第一小节](journal/2026/2026-12-06.md)
 - 2026-12-05 · [检测框还原、逐框处理与结果保存](journal/2026/2026-12-05.md)
 - 2026-12-04 · [frame、标签文件重名与百分号格式化](journal/2026/2026-12-04.md)
-- 2026-12-03 · [原图提取、保存路径与绘图准备](journal/2026/2026-12-03.md)
 <!-- LEARNING:RECENT:END -->
 
 按日期记录学到的问题、自己的理解和实验复盘，保留提问与纠错的过程，方便以后回看。
