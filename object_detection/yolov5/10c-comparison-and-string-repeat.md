@@ -62,3 +62,5 @@ else:
 2026-12-06 用普通整数运行 n=1、2、3 的小型例子，核对了判断结果、重复次数与 `1 car`、`2 cars`、`3 cars` 的文字。没有运行模型或修改预测数据。学习者请求继续推进，本小节理解情况等待后续反馈。
 
 来源：[固定版本的日志表达式](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L156-L158)。
+
+随后核对题得到学习者回答“s”，判断正确。下一步进入[星号怎样收集坐标](10d-starred-coordinate-assignment.md)，仍保持一次一个小知识点。

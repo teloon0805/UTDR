@@ -29,7 +29,7 @@
 *最近记录 2026-12-06 · 12 篇笔记*
 <!-- LEARNING:SUMMARY:END -->
 
-目前一边复查**训练基础**，一边阅读 **YOLOv5 推理源码**。改为一次一个小知识点后，学习者反馈坐标还原这一块已理解；行列索引讲解后，按继续学习的请求进入[判断结果与字符串重复](object_detection/yolov5/10c-comparison-and-string-repeat.md)。每节展示对应代码，其余问题按清单逐步展开。
+目前一边复查**训练基础**，一边阅读 **YOLOv5 推理源码**。采用一次一个小知识点的节奏，坐标还原已反馈理解，字符串重复核对题已答对；当前带着代码学习[星号怎样接收坐标](object_detection/yolov5/10d-starred-coordinate-assignment.md)。其他问题按清单逐步展开。
 
 四点[教学实验](machine_learning/experiments/01_four_points/README.md)已由助手准备并运行，接下来读懂核心代码、解释实际结果，再尝试自己的运行与设置对照。独立训练与实际 YOLOv5 检测运行仍待开展。[查看学习路线与当前状态](docs/learning-guide.md)
 
