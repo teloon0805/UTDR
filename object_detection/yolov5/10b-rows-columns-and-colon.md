@@ -59,3 +59,5 @@ tensor([0., 2.])
 2026-12-06 用 PyTorch 构造以上两行数据，实际核对了单行取值与整列选择。未加载模型或运行实际检测。本轮讲解后的学习者反馈尚待记录；坐标还原已由学习者明确反馈理解。
 
 来源：[固定版本 detect.py 的类别列使用](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L157-L160)。
+
+同日用户回复“好的下一步”，因此继续[第三小节：判断与字符串重复](10c-comparison-and-string-repeat.md)。这次没有给出具体索引题答案，记录为请求推进，不扩大为独立验证完成。
