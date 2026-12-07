@@ -97,3 +97,5 @@ save_path = str(save_dir / p.name)
 用户原始回复为“继续”，没有新的独立答题，不据此推断已掌握。下一组为 detect.py 第 190–202 行：视频写入对象、帧率、尺寸与逐帧写入。
 
 来源：[固定版保存分支](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L185-L202)、[save_img 的计算](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L82)、[保存路径](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L145)、[加载器模式](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/utils/dataloaders.py#L248-L343)、[nosave 命令行选项](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L231)。[来源与许可说明](source.md)。OpenCV 4.x 官方页面本次重定向至 4.13.0，用于核对接口含义，不代表本地已成功调用。
+
+同日继续：第 190–202 行的[视频准备与逐帧写入](10n-video-writer-and-frames.md)。
