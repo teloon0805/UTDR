@@ -1,0 +1,165 @@
+**建议你以当前这份 YOLOv5 源码为主线，按“推理流程 → 网络结构 → 预测框 → 数据与标签 → 损失函数 → 训练和评估”的顺序阅读。**
+
+我看了你的项目：代码在 `C:\Users\28445\Desktop\yolo5\yolov5`，是 **YOLOv5 v7.0**。下面的文件链接和位置都对应你本地的代码。
+
+先明确你要理解的问题：**目标检测同时回答“是什么”和“在哪里”**。例如，一张图片里有两个人，模型需要分别输出两个人的类别、位置和分数。
+
+YOLO 的核心思想是：把整张图送入网络，通过一次前向计算，在多个位置同时预测候选框和类别，再筛选出检测结果。这也是[最初 YOLO 论文](https://arxiv.org/abs/1506.02640)的基本出发点。
+````css
+```mermaid
+flowchart LR
+    A["图片"] --> B["预处理"]
+    B --> C["Backbone<br/>提取特征"]
+    C --> D["Neck<br/>融合多尺度特征"]
+    D --> E["Detect<br/>预测候选框"]
+    E --> F["筛选、NMS<br/>还原坐标"]
+```
+````
+
+阅读时一直围绕三件事：**输入输出是什么、张量形状如何变化、这一步解决什么问题。**
+
+**1. 先读 `detect.py`，建立完整的推理流程。**
+
+从 [detect.py 第 115 行 (line 115)](/C:/Users/28445/Desktop/yolo5/yolov5/detect.py:115)开始，抓住这几步：
+```python
+im /= 255                       # 像素数值缩放到 0～1
+pred = model(im, ...)            # 网络预测
+pred = non_max_suppression(...)  # 筛选并去除重复框
+det[:, :4] = scale_boxes(...)    # 把框映射回原图
+```
+
+第一遍读到能回答下面的问题即可：
+
+- 原图如何变成 `[B, 3, H, W]` 的张量？
+- `model(im)` 输出的是哪些数字？
+- 同一个人为什么会出现多个候选框？
+- 为什么预测坐标还要映射回原图？
+
+其中 `B` 是批量大小，`3` 是 RGB 通道数。图片读取、缩放和补边的细节，可以顺着 `LoadImages` 再追进去。
+
+**2. 读模型配置，再对照网络模块。**
+
+打开 [models/yolov5s.yaml (line 1)](/C:/Users/28445/Desktop/yolo5/yolov5/models/yolov5s.yaml:1)。它相当于网络的“施工图”，每一行基本都是：
+```text
+[from, number, module, args]
+ 来源   重复次数   模块    参数
+```
+
+例如：
+```python
+[-1, 3, C3, [128]]
+```
+
+表示从上一层取输入，使用 C3 模块；重复次数和通道数还会受 `depth_multiple`、`width_multiple` 调整。
+
+你需要认出三部分：
+
+| 部分       | 作用        | 阅读时关注什么       |
+| -------- | --------- | ------------- |
+| Backbone | 从图像中提取特征  | 尺寸如何缩小、通道如何变化 |
+| Neck     | 融合不同尺度的特征 | 上采样、拼接、跨层连接   |
+| Detect   | 把特征转换成预测  | 框坐标、目标分数、类别分数 |
+
+你这份 YAML 的 `head:` 配置段同时包含特征融合部分和最终 Detect 层。
+
+接着读 [models/common.py (line 46)](/C:/Users/28445/Desktop/yolo5/yolov5/models/common.py:46)，第一轮重点看 `Conv`、`Bottleneck`、`C3`、`SPPF`、`Concat`：
+
+- `Conv`：卷积 → BatchNorm → SiLU。
+- `Bottleneck`：理解残差连接为什么能做相加。
+- `C3`：理解特征分支、处理和拼接。
+- `SPPF`：理解如何汇集不同范围的信息。
+- `Concat`：理解沿通道维拼接后，形状如何变化。
+
+可以配合[官方 YOLOv5 结构说明](https://docs.ultralytics.com/yolov5/tutorials/architecture-description)看图，再回到本地实现。
+
+**3. 读 `models/yolo.py`，理解配置如何变成网络。**
+
+按这个顺序：
+
+- [DetectionModel (line 165)](/C:/Users/28445/Desktop/yolo5/yolov5/models/yolo.py:165)：读取 YAML、创建模型、确定 stride 和 anchors。
+- [parse_model() (line 299)](/C:/Users/28445/Desktop/yolo5/yolov5/models/yolo.py:299)：把配置中的每一行转换成 PyTorch 模块。
+- [BaseModel.\_forward_once() (line 114)](/C:/Users/28445/Desktop/yolo5/yolov5/models/yolo.py:114)：按连接关系执行网络。
+
+读到这里，你应该能解释：**YAML 中的 `from` 如何决定这一层使用哪些前面层的输出。**
+
+**4. 精读 `Detect.forward()`，这是理解 YOLO 输出的关键。**
+
+位置在 [models/yolo.py 第 56 行 (line 56)](/C:/Users/28445/Desktop/yolo5/yolov5/models/yolo.py:56)。
+
+对你这份标准 `yolov5s`，假设输入固定为 `[1, 3, 640, 640]`，类别数为 80：
+
+| 检测尺度    | stride | 每个位置的 anchor 数 | 该尺度预测的形状             |
+| ------- | ------ | -------------- | -------------------- |
+| 80 × 80 | 8      | 3              | `[1, 3, 80, 80, 85]` |
+| 40 × 40 | 16     | 3              | `[1, 3, 40, 40, 85]` |
+| 20 × 20 | 32     | 3              | `[1, 3, 20, 20, 85]` |
+
+这里：
+```text
+85 = 4 个框参数 + 1 个 objectness + 80 个类别分数
+```
+
+anchor 可以先理解为：**用于预测框宽高的一组参考尺寸。**
+
+推理时，网络输出经过解码，得到中心坐标、宽高和分数；三个尺度合起来是：
+```text
+[1, 25200, 85]
+
+25200 = 3 × (80×80 + 40×40 + 20×20)
+```
+
+这是 **25200 个候选框**。随后在 [non_max_suppression() (line 884)](/C:/Users/28445/Desktop/yolo5/yolov5/utils/general.py:884) 中计算类别检测分数、过滤低分预测，并用 NMS 抑制同类别中高度重叠的重复框。
+
+还要注意：这份实现中，**训练模式返回各尺度的原始预测；推理模式会额外解码、展开并拼接。**
+
+**5. 回头看训练数据，再读损失函数。**
+
+先看 [LoadImagesAndLabels.\_\_getitem\_\_() (line 652)](/C:/Users/28445/Desktop/yolo5/yolov5/utils/dataloaders.py:652)。
+
+YOLO 检测标签每行通常是：
+```text
+class_id  x_center  y_center  width  height
+```
+
+后四项是相对图像宽高归一化的数值。先追踪普通图片分支，理解图片缩放、补边时，标签如何同步变化；再阅读 Mosaic、翻转等增强操作。
+
+然后读 [utils/loss.py (line 121)](/C:/Users/28445/Desktop/yolo5/yolov5/utils/loss.py:121)，重点是：
+
+- `build_targets()`：把真实目标分配给合适的尺度、anchor 和网格位置。
+- `ComputeLoss.__call__()`：衡量预测与训练目标的差异。
+
+这份代码的主要损失为：
+```text
+总损失 = 加权的框损失 + 目标性损失 + 分类损失
+```
+
+框损失使用 CIoU，目标性和分类主要使用 BCE。**标签分配值得多花时间：模型预测了大量候选框，必须先确定哪些位置负责学习哪个真实目标。**
+
+**6. 最后读训练循环和评估。**
+
+从 [train.py 第 306 行 (line 306)](/C:/Users/28445/Desktop/yolo5/yolov5/train.py:306)看训练主干：
+```text
+图片和标签 → 网络预测 → 计算损失 → 反向传播 → 更新参数
+```
+
+再读 [val.py (line 98)](/C:/Users/28445/Desktop/yolo5/yolov5/val.py:98)，理解预测框如何与真实框匹配，以及 Precision、Recall、AP、mAP 的含义。这里要能区分：**损失用于指导参数学习，评估指标用于衡量检测表现。**
+
+你现在可以先做一个小实验。在依赖已配置好的环境中，从项目根目录运行：
+```python
+import torch
+from models.yolo import DetectionModel
+
+model = DetectionModel("models/yolov5s.yaml")
+model.eval()
+
+with torch.no_grad():
+    pred, raw = model(torch.zeros(1, 3, 640, 640))
+
+print("解码后的预测：", pred.shape)
+for i, output in enumerate(raw):
+    print(f"尺度 {i}：", output.shape)
+```
+
+这个实验使用随机初始化的网络，目的是观察张量形状。然后在 `Detect.forward()` 的卷积、`view/permute`、解码、拼接处打断点，核对上面的表格。
+
+**今天就从 `detect.py` 的推理主干开始，接着读 `yolov5s.yaml`，最后追到 `Detect.forward()`。第一轮的学习目标，是亲自解释清楚：一张图片为什么会变成 `[1, 25200, 85]`。这部分讲的合适吗你觉得？**
