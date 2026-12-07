@@ -12,6 +12,8 @@ UTDR 保存个人学习记录、解释和后续实验；YOLOv5 的模型及推�
 
 ## 当前读到哪里
 
+**2026-12-07 最新节奏：稍微加快。** 用户要求继续并适当加速，当前把[gn 的生成、view 与 tolist](yolov5/10h-gn-view-and-tolist.md)组成一组连贯步骤讲解。仍保留原代码、分步数值与必要基础解释，减少固定逐题停顿，遇到卡点再拆小。
+
 **2026-12-06 起调整为慢速重学。** 学习者反馈上一轮整段解释基本没看懂，尚不能把下面已写过的主题当作掌握进度。重新解释后，[坐标还原](yolov5/10a-rescale-boxes-slowly.md)已反馈理解；继续讲过[行列索引](yolov5/10b-rows-columns-and-colon.md)，并答对[字符串重复](yolov5/10c-comparison-and-string-repeat.md)、[星号接收](yolov5/10d-starred-coordinate-assignment.md)和[逆序读取](yolov5/10e-reversed-detections.md)的具体核对题。讲过[中心位置与宽高](yolov5/10f-xyxy-to-center-width-height.md)后，当前继续[按原图尺寸取比例](yolov5/10g-box-coordinates-as-proportions.md)，其余问题保留在[待讲清单](../journal/2026/2026-12-06.md)，每节展示对应代码。
 
 2026-11-30 已逐段讲解到 NMS 之后的按图片遍历、累计计数，以及 `if webcam` 分支取得路径、原图副本与帧标记。此前重点追问了 `pred` 的内容、形状以及 `5 + 类别数量` 的含义。状态为“已讲解、待学习者复述与实际检测核对”，没有运行 YOLOv5 检测或训练；`enumerate` 的普通列表示例已运行。
@@ -57,7 +59,7 @@ flowchart TD
 
 - 用自己的话解释一个候选框中每个数的意义，区分数据与 `shape`。
 - 在实际环境打印 `type(pred)`、主要预测张量的形状，以及 NMS 后单张图片结果的形状。
-- 当前解释按原图尺寸取比例，之后继续 gn 的索引构造、形状变换、保存开关、星号展开和写文件基础。
+- 已连贯讲解比例、gn 构造与形状整理，下一组继续保存开关、星号展开和标签写文件。
 - 后续再补充标注、训练与评价指标；每次实验保留运行条件、实际输出和未解决的问题。
 
 [初次阅读过程](../journal/2026/2026-11-30.md) · [最近学习过程](../journal/2026/2026-12-07.md) · [后续怎样持续记录](../docs/maintenance.md)

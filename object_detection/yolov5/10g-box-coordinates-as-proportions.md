@@ -73,3 +73,5 @@ normalized = box_xywh / gn
 2026-12-07 已用 PyTorch 对以上四项实际相除，输出 `tensor([0.5000, 0.5000, 0.2000, 0.2000])`，并以普通算术核对四个比例。没有运行模型或保存真实标签。学习者请求继续上一小节，宽度核对题的 80 由助手补充，没有记成学习者作答。
 
 来源：[固定版本 gn 的生成与使用](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L148-L164)。
+
+随后用户要求“继续，稍微加快进度”，助手补充比例题为 0.2，再将[gn 的生成、view 和 tolist](10h-gn-view-and-tolist.md)作为一组连贯步骤讲解，保留代码和具体例子，减少逐题停顿。
