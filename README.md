@@ -29,7 +29,7 @@
 *最近记录 2026-12-07 · 13 篇笔记*
 <!-- LEARNING:SUMMARY:END -->
 
-目前一边复查**训练基础**，一边阅读 **YOLOv5 推理源码**。按最新要求适当加快，每轮讲一组相关步骤，同时保留代码与具体例子。本轮贯通[gn 的生成、view 与 tolist](object_detection/yolov5/10h-gn-view-and-tolist.md)，看四个坐标怎样整理成标签所需的数据；其他问题按清单继续。
+目前一边复查**训练基础**，一边阅读 **YOLOv5 推理源码**。按最新要求适当加快，每轮讲一组相关步骤，同时保留代码与具体例子。本轮接着讲[保存开关、星号展开与标签写入](object_detection/yolov5/10i-save-txt-save-conf-and-writing.md)，把四个比例坐标写成一行文字；其他问题按清单继续。
 
 四点[教学实验](machine_learning/experiments/01_four_points/README.md)已由助手准备并运行，接下来读懂核心代码、解释实际结果，再尝试自己的运行与设置对照。独立训练与实际 YOLOv5 检测运行仍待开展。[查看学习路线与当前状态](docs/learning-guide.md)
 
