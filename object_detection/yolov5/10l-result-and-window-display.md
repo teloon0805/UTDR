@@ -109,3 +109,5 @@ Linux 模拟记录的窗口参数为宽 1280、高 720。这只验证 Python 分
 没有打开窗口、写入图像或运行模型。用户原始回复为“继续”，没有新的独立答题；理解状态待反馈。下一组进入第 185 行起的图片与视频保存。
 
 来源：[固定版显示代码](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L175-L183)、[窗口列表初始化](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L114)、[取出结果的实现](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/utils/plots.py#L179-L181)、[命令行显示选项](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L227)。[来源与许可说明](source.md)。OpenCV 4.x 官方说明本次重定向到 4.13.0 页面，用于核对通用窗口接口，不代表本地安装版本。
+
+同日继续：进入第 185–189 行，讲[图片保存与输入类型判断](10m-save-image-and-output-mode.md)。
