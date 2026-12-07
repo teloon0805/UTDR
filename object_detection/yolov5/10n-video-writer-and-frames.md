@@ -139,3 +139,5 @@ vid_writer[i].write(im0)
 用户原始回复为“继续”，没有新的独立答题。下一组回到主文件第 204–212 行的时间与结果日志。
 
 来源：[固定版视频保存代码](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L189-L202)、[两个列表的初始化](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L110)、[每帧保存路径](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L145)。[来源与许可说明](source.md)。OpenCV 4.x 官方页面本次重定向至 4.13.0，用于核对接口，不代表本地已实际运行。
+
+同日继续：第 204–212 行的[耗时统计与结果日志](10o-timing-and-result-logs.md)。

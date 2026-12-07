@@ -29,7 +29,7 @@
 *最近记录 2026-12-07 · 13 篇笔记*
 <!-- LEARNING:SUMMARY:END -->
 
-目前一边复查**训练基础**，一边阅读 **YOLOv5 推理源码**。按最新要求适当加快，每轮讲一组相关步骤，同时保留代码与具体例子。本轮读到 `detect.py` 第 190–202 行的[视频准备与逐帧写入](object_detection/yolov5/10n-video-writer-and-frames.md)，连起保存路径、帧率、尺寸与写入对象的复用；下一段是时间与结果日志。
+目前一边复查**训练基础**，一边阅读 **YOLOv5 推理源码**。按最新要求适当加快，每轮讲一组相关步骤，同时保留代码与具体例子。本轮读到 `detect.py` 第 204–212 行的[耗时统计与结果日志](object_detection/yolov5/10o-timing-and-result-logs.md)，区分最近一次耗时、平均每图耗时与标签文件计数；下一段是可选权重整理及命令行参数。
 
 四点[教学实验](machine_learning/experiments/01_four_points/README.md)已由助手准备并运行，接下来读懂核心代码、解释实际结果，再尝试自己的运行与设置对照。独立训练与实际 YOLOv5 检测运行仍待开展。[查看学习路线与当前状态](docs/learning-guide.md)
 
