@@ -14,6 +14,8 @@ UTDR 保存个人学习记录、解释和后续实验；YOLOv5 的模型及推�
 
 **2026-12-07 最新方案评估：以检测核心源码为主线。** 用户提供“推理流程 → 网络结构 → 预测框 → 数据与标签 → 损失函数 → 训练和评估”的方案，核对后整体适合。当前先复核推理主干，再读 yolov5s.yaml 的三个尺度与 Detect.forward；模块内原理和 parse_model 动态组网稍后深入。每节围绕输入输出、形状与检测问题，外围脚本按需查阅。[最新路线与评估](../docs/learning-guide.md)。
 
+当前入口为[网络结构第一节：三个检测尺度](yolov5/11-model-layout-and-three-scales.md)。先看第 17、20、23 层交给 Detect 的特征，解释整体步长 8、16、32 对应的空间大小，下一节再接上 anchor 和候选框字段。尚无本节独立答题或整网运行结果。
+
 张量与预处理、卷积与特征、[预测数据含义](yolov5/06-prediction-shape.md)、[候选框筛选](yolov5/05-inference-and-nms.md)和[坐标还原](yolov5/10a-rescale-boxes-slowly.md)仍值得结合具体结果巩固。下面保留已接触主题，阅读篇数不作为掌握程度。
 
 **2026-12-06 起调整为慢速重学。** 学习者反馈上一轮整段解释基本没看懂，尚不能把下面已写过的主题当作掌握进度。重新解释后，[坐标还原](yolov5/10a-rescale-boxes-slowly.md)已反馈理解；继续讲过[行列索引](yolov5/10b-rows-columns-and-colon.md)，并答对[字符串重复](yolov5/10c-comparison-and-string-repeat.md)、[星号接收](yolov5/10d-starred-coordinate-assignment.md)和[逆序读取](yolov5/10e-reversed-detections.md)的具体核对题。讲过[中心位置与宽高](yolov5/10f-xyxy-to-center-width-height.md)后，当前继续[按原图尺寸取比例](yolov5/10g-box-coordinates-as-proportions.md)，其余问题保留在[待讲清单](../journal/2026/2026-12-06.md)，每节展示对应代码。
@@ -32,6 +34,7 @@ UTDR 保存个人学习记录、解释和后续实验；YOLOv5 的模型及推�
 | 8 | [路径、原图与帧标记](yolov5/08-source-image-and-frame.md) | 为什么分流输入与文件输入，copy 和 getattr 有什么作用？ |
 | 9 | [保存路径、尺寸与绘图准备](yolov5/09-save-paths-and-annotation.md) | name、stem、gn、imc 与 Annotator 分别准备什么？ |
 | 10 | [逐框处理检测结果](yolov5/10-process-detections.md) | 怎样还原坐标、统计类别、写标签并绘制裁剪？ |
+| 11 | [模型结构与三个检测尺度](yolov5/11-model-layout-and-three-scales.md) | Detect 接收哪三层特征，640 怎样对应 80、40、20？ |
 
 2026-12-03 复习第 8 篇：学习者反馈仍不理解分支判断的意义。已补充“图片列表与单张图片数组”的对比，以及错误使用 `[0]` 时取到字符、像素行的具体例子。小型 NumPy 示例已核对；实际检测与学习者复述仍待完成。[本次复习过程](../journal/2026/2026-12-03.md)。
 
@@ -59,7 +62,7 @@ flowchart TD
 
 ## 下一步
 
-- 概览复核已接触的推理主干，再进入 yolov5s.yaml 与 Detect.forward，解释三个尺度以及固定条件下的 [1,25200,85]。
+- 当前先看配置的三个检测尺度，下一节解释每个位置的 anchor 与候选框字段，再连到固定条件下的 [1,25200,85]。
 - 确认项目环境后运行形状实验，并另用训练好的权重开展真实检测、阈值对照。随机初始化的零输入实验仅用于形状观察，当前两类整网实验都未完成。
 - 按六阶段路线逐步学习数据标签、目标分配、损失、训练和评价；保留实际条件与结果，不以阅读进度替代掌握证据。
 - 参数解析、脚本入口等原待讲项目改为按需查阅；用户有具体疑问时再展开，原记录保留。

@@ -99,3 +99,5 @@ prediction[0, 0, 4]  # 这个候选框的目标存在分数
 助手已读取固定 YAML 与 Detect.forward，并用标准库核对配置声明和上述算术。没有导入完整网络、执行前向或产生实际检测结果。用户给出的零张量代码适合后续验证这些预期形状；网络未加载预训练权重，实验目的为形状观察。
 
 来源：[固定配置](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/models/yolov5s.yaml)、[Detect.forward](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/models/yolo.py#L56-L82)。[方案评估与路线](../../docs/learning-guide.md)。
+
+按新路线开始学习时，先从[配置中的三个检测尺度](11-model-layout-and-three-scales.md)理解 80×80、40×40、20×20，后续再逐步推导候选框数量与字段。
