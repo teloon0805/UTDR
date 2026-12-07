@@ -29,7 +29,7 @@
 *最近记录 2026-12-07 · 13 篇笔记*
 <!-- LEARNING:SUMMARY:END -->
 
-目前一边复查**训练基础**，一边学习 **YOLOv5 目标检测**。按最新[源码学习路线](docs/learning-guide.md)，当前进入[网络结构第一节：三个检测尺度](object_detection/yolov5/11-model-layout-and-three-scales.md)，从配置看 640×640 输入怎样对应 80×80、40×40、20×20 三路特征，为解释 [1,25200,85] 做准备；整网形状实验尚未运行。
+目前一边复查**训练基础**，一边学习 **YOLOv5 目标检测**。按最新[源码学习路线](docs/learning-guide.md)，当前把[首个 Conv 配置与 Python 实现](object_detection/yolov5/11-model-layout-and-three-scales.md)对照起来，接着追输入输出形状，再连回三个检测尺度与 [1,25200,85]；概览辅助理解，核心代码继续逐段读，整网形状实验尚未运行。
 
 四点[教学实验](machine_learning/experiments/01_four_points/README.md)已由助手准备并运行，接下来读懂核心代码、解释实际结果，再尝试自己的运行与设置对照。独立训练与实际 YOLOv5 检测运行仍待开展。[查看学习路线与当前状态](docs/learning-guide.md)
 

@@ -73,3 +73,24 @@
 2026-12-07 本轮依据为固定 YAML、Conv 参数与已有形状核对，尺寸和比例为配置推导，没有实际运行完整网络或获得真实检测结果。用户询问下一步学什么，尚无本节独立复述或答题，讲解不计作已掌握。
 
 来源：[固定版配置](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/models/yolov5s.yaml)、[Conv 参数](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/models/common.py#L46-L57)、[Detect 的多路输入处理](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/models/yolo.py#L40-L82)。[来源与许可说明](source.md)。
+
+## 同日反馈：仍需把配置与实现接起来
+
+用户问“不用看代码了吗”。助手澄清仍读本地核心源码，上一轮概览多、配置与 Python 实现衔接不足，接下来按小段源码配输入输出讲解。
+
+具体从 models/yolov5s.yaml 第 15 行的首个卷积配置开始，摘出其中一个配置项：
+
+```yaml
+[-1, 1, Conv, [64, 6, 2, 2]]
+```
+
+对应模型模块在 models/common.py 第 46–57 行，其 forward 为：
+
+```python
+def forward(self, x):
+    return self.act(self.bn(self.conv(x)))
+```
+
+从里面向外读：先 self.conv 做卷积，再 self.bn 做 BatchNorm，最后 self.act 执行默认 SiLU 激活。本轮用这两处代码说明后续怎样衔接阅读，首层参数、通道缩放与具体形状变化留到下一段。
+
+下一步顺序调整为：首个 Conv 配置与实现 → 具体输入输出形状 → 继续回到三尺度与 Detect 的候选框。原来直接进入 anchor 的安排保留在上文作为此前计划。没有新前向实验、独立答题或掌握证明。
