@@ -122,3 +122,5 @@ runs/detect/exp/crops/person/cat.jpg
 这次实际执行了合成数组的内存裁剪，没有加载真实图片、写出图片文件、运行模型或完成独立检测实验。没有新的学习者作答，不据“继续”推断已经掌握。下一段回到主文件第 176–183 行：取出结果并显示。
 
 来源：[原图副本](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L149)、[裁剪调用](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L172-L173)、[save_one_box 实现](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/utils/plots.py#L560-L575)、[重名路径编号](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/utils/general.py#L1092-L1116)。[来源与许可说明](source.md)。
+
+同日继续：进入主文件第 176–183 行，讲[取出结果与窗口显示](10l-result-and-window-display.md)。
