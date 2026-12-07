@@ -22,6 +22,8 @@
 
 随后继续第 204–212 行的[耗时统计与结果日志](../object_detection/yolov5/10o-timing-and-result-logs.md)，区分 .dt 最近一次、.t 累计与除以 seen 的平均值，说明标签计数按文件。使用人工时钟和路径替身核对格式，没有真实模型测速；下一段进入第 213–214 行可选权重整理及后续参数解析。
 
+接着读[可选权重整理与参数解析](../object_detection/yolov5/10p-update-and-argument-parser.md)：只读 strip_optimizer 的覆盖保存行为，未调用该函数；单独执行 parse_opt，核对 source、conf-thres、save-txt、update 和 weights 类型。下一组继续输入尺寸与 opt 到 run 的调用流程。
+
 2026-12-06 的最新反馈是“基本都没看懂”，因此暂停继续推进大段源码讲解，改为一次一个小知识点。下面保留已接触主题与教学记录，但这些状态不等于已经掌握。当前先从[坐标还原的具体算术](../object_detection/yolov5/10a-rescale-boxes-slowly.md)开始，后续按[问题清单](../journal/2026/2026-12-06.md)和用户反馈补基础。
 
 同日后续反馈：坐标还原这一块已理解，并要求后面的讲解展示对应代码。现在进入[行列索引与冒号](../object_detection/yolov5/10b-rows-columns-and-colon.md)，采用“少量代码、具体表格、一个核对点”的节奏，其余问题继续保留。

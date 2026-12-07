@@ -139,3 +139,5 @@ Windows 的路径分隔符也可能显示为反斜杠，含义相同。
 全部耗时都是人工输入，不是运行模型的真实计时，没有推理、OpenCV 调用或实际标签文件输出。没有新的学习者答题，不据“继续”推断掌握。默认环境兼容问题仍按前文保留待处理。
 
 来源：[固定版日志代码](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L204-L212)、[Profile 的累计计算](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/utils/general.py#L163-L180)、[seen 与逐图片循环](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L114-L137)、[日志样式函数](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/utils/general.py#L686-L712)。[来源与许可说明](source.md)。
+
+同日继续：[可选权重整理与命令行参数解析](10p-update-and-argument-parser.md)。
