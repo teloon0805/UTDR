@@ -126,3 +126,5 @@ text = pattern % line
 用户本轮原始回复为“继续”，不把它记为本节的独立作答或掌握证明。下一组继续 Annotator、标签文字与画框操作；遇到卡点再拆小。
 
 来源：[Ultralytics YOLOv5 v7.0 标签写入](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L160-L166)、[命令行保存参数](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L228-L229)。[来源与许可说明](source.md)。
+
+同日用户继续后，已接着讲[Annotator、标签文字与画框操作](10j-annotator-box-and-label.md)。

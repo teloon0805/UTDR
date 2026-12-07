@@ -10,7 +10,7 @@
 
 ## 当前进度与阶段目标
 
-2026-12-07 最新要求为“继续，稍微加快进度”。当前调整为每轮讲一组相关操作，仍有代码、数值例子与分步说明，减少逐题停顿。贯通[gn、view 和 tolist](../object_detection/yolov5/10h-gn-view-and-tolist.md)后，本轮接着讲[保存开关、星号展开与标签写文件](../object_detection/yolov5/10i-save-txt-save-conf-and-writing.md)。之前的慢速讲解与反馈保留作历史；遇到卡点再放慢。
+2026-12-07 最新要求为“继续，稍微加快进度”。当前调整为每轮讲一组相关操作，仍有代码、数值例子与分步说明，减少逐题停顿。贯通[gn、view 和 tolist](../object_detection/yolov5/10h-gn-view-and-tolist.md)、[标签文本写入](../object_detection/yolov5/10i-save-txt-save-conf-and-writing.md)后，本轮接着讲[Annotator、标签文字与画框](../object_detection/yolov5/10j-annotator-box-and-label.md)。之前的慢速讲解与反馈保留作历史；遇到卡点再放慢。
 
 2026-12-06 的最新反馈是“基本都没看懂”，因此暂停继续推进大段源码讲解，改为一次一个小知识点。下面保留已接触主题与教学记录，但这些状态不等于已经掌握。当前先从[坐标还原的具体算术](../object_detection/yolov5/10a-rescale-boxes-slowly.md)开始，后续按[问题清单](../journal/2026/2026-12-06.md)和用户反馈补基础。
 
