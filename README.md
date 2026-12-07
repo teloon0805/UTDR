@@ -29,7 +29,7 @@
 *最近记录 2026-12-07 · 13 篇笔记*
 <!-- LEARNING:SUMMARY:END -->
 
-目前一边复查**训练基础**，一边阅读 **YOLOv5 推理源码**。按最新要求适当加快，每轮讲一组相关步骤，同时保留代码与具体例子。本轮读完 `run()` 末尾的[可选权重整理，并进入命令行参数解析](object_detection/yolov5/10p-update-and-argument-parser.md)，用 source、conf-thres、save-txt 看选项怎样变成 opt 中的值；下一组是输入尺寸与脚本调用入口。
+目前一边复查**训练基础**，一边学习 **YOLOv5 目标检测**。根据最新反馈，[学习重点已调整](docs/learning-guide.md)：围绕检测框、置信度、IoU/NMS 和实际结果选择关键代码；窗口、录像、日志与参数解析留作按需查阅。下一步用同一张图上的候选框解释重叠与筛选，再逐步开展最小实际检测。
 
 四点[教学实验](machine_learning/experiments/01_four_points/README.md)已由助手准备并运行，接下来读懂核心代码、解释实际结果，再尝试自己的运行与设置对照。独立训练与实际 YOLOv5 检测运行仍待开展。[查看学习路线与当前状态](docs/learning-guide.md)
 
@@ -54,7 +54,7 @@
 
 当前记录来自问答、源码核对和小型计算，没有把讲解示例当作 YOLOv5 实验结果。先解决当前理解卡点，再根据反馈继续，不将已有讲解篇数当作掌握程度。
 
-[按顺序阅读](object_detection/README.md) · [回看最近的学习过程](journal/2026/2026-12-07.md) · [后续记录方式](docs/maintenance.md)
+[按主题查阅](object_detection/README.md) · [回看最近的学习过程](journal/2026/2026-12-07.md) · [后续记录方式](docs/maintenance.md)
 
 <a id="focus"></a>
 

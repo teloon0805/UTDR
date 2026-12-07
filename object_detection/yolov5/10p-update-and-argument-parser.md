@@ -121,3 +121,7 @@ type 说明的是输入转换规则。argparse 对字符串形式的默认值应
 用户原始回复为“继续”，没有新的独立答题，不据此推断已掌握。下一组继续 imgsz 的别名、多个值与展开，以及 vars(opt)、run(**vars(opt)) 和脚本入口。
 
 来源：[run 末尾的可选整理](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L213-L214)、[参数解析函数](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L217-L249)、[strip_optimizer 实现](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/utils/general.py#L1002-L1015)、[调用入口](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L252-L259)。[来源与许可说明](source.md)。
+
+## 同日后续：学习重点调整
+
+用户随后询问这些后半段内容对目标检测学习的帮助。助手承认配套脚本细节讲得过细，当前转回检测框、置信度、IoU/NMS 与实际预测；上面原定的 imgsz、vars 和入口细读改为按需查阅，保留为历史安排。[最新学习路线](../../docs/learning-guide.md)与[当日原始反馈](../../journal/2026/2026-12-07.md)说明这次调整。本篇保留作工程参考，不代表用户已独立掌握。
