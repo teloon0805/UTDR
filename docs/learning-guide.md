@@ -12,6 +12,8 @@
 
 2026-12-07 最新要求为“继续，稍微加快进度”。当前调整为每轮讲一组相关操作，仍有代码、数值例子与分步说明，减少逐题停顿。贯通[gn、view 和 tolist](../object_detection/yolov5/10h-gn-view-and-tolist.md)、[标签文本写入](../object_detection/yolov5/10i-save-txt-save-conf-and-writing.md)后，本轮接着讲[Annotator、标签文字与画框](../object_detection/yolov5/10j-annotator-box-and-label.md)。之前的慢速讲解与反馈保留作历史；遇到卡点再放慢。
 
+同日用户询问是否按照代码文件讲解。主线为本地固定版本的 `detect.py`，关联语句会放在一组讲，需要时进入辅助函数再返回主文件。讲解同时标出当前位置和下一段。本轮读到第 172–173 行的[原图副本与目标裁剪](../object_detection/yolov5/10k-imc-and-save-one-box.md)，下一段为第 176–183 行结果获取与窗口显示。
+
 2026-12-06 的最新反馈是“基本都没看懂”，因此暂停继续推进大段源码讲解，改为一次一个小知识点。下面保留已接触主题与教学记录，但这些状态不等于已经掌握。当前先从[坐标还原的具体算术](../object_detection/yolov5/10a-rescale-boxes-slowly.md)开始，后续按[问题清单](../journal/2026/2026-12-06.md)和用户反馈补基础。
 
 同日后续反馈：坐标还原这一块已理解，并要求后面的讲解展示对应代码。现在进入[行列索引与冒号](../object_detection/yolov5/10b-rows-columns-and-colon.md)，采用“少量代码、具体表格、一个核对点”的节奏，其余问题继续保留。

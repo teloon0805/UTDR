@@ -129,3 +129,5 @@ im0 = annotator.result()
 Annotator 的创建、先画矩形再按标签绘文字、result 返回图像数组等结论来自源码阅读。本轮没有实际绘图、保存图片、裁剪或运行模型。用户原始回复为“继续”，没有新的独立答题，理解状态待反馈。下一组继续 `imc`、`save_one_box` 与裁剪保存路径。
 
 来源：[画图工具创建](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L149-L150)、[标签与画框调用](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/detect.py#L168-L176)、[Annotator 的实现](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/utils/plots.py#L71-L115)、[配色表](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/utils/plots.py#L34-L52)。[来源与许可说明](source.md)。
+
+同日继续：回到主文件第 172–173 行，讲[imc 与目标裁剪](10k-imc-and-save-one-box.md)，并说明本轮及下一步的源码位置。

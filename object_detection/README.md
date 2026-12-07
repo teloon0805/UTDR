@@ -12,7 +12,7 @@ UTDR 保存个人学习记录、解释和后续实验；YOLOv5 的模型及推�
 
 ## 当前读到哪里
 
-**2026-12-07 最新节奏：稍微加快。** 先连贯讲过[gn、view 与 tolist](yolov5/10h-gn-view-and-tolist.md)和[标签文本写入](yolov5/10i-save-txt-save-conf-and-writing.md)；用户继续后，本轮接着讲[Annotator、标签文字与画框操作](yolov5/10j-annotator-box-and-label.md)。仍保留原代码、分步数值与必要基础解释，减少固定逐题停顿，遇到卡点再拆小。
+**2026-12-07 最新节奏：稍微加快。** 先连贯讲过[gn 与形状整理](yolov5/10h-gn-view-and-tolist.md)、[标签文本写入](yolov5/10i-save-txt-save-conf-and-writing.md)和[画框文字](yolov5/10j-annotator-box-and-label.md)；当前回到 `detect.py` 第 172–173 行，讲[原图副本与目标裁剪](yolov5/10k-imc-and-save-one-box.md)。以主文件流程推进，标出相关语句和辅助函数位置；仍保留代码与数值，遇到卡点再拆小。
 
 **2026-12-06 起调整为慢速重学。** 学习者反馈上一轮整段解释基本没看懂，尚不能把下面已写过的主题当作掌握进度。重新解释后，[坐标还原](yolov5/10a-rescale-boxes-slowly.md)已反馈理解；继续讲过[行列索引](yolov5/10b-rows-columns-and-colon.md)，并答对[字符串重复](yolov5/10c-comparison-and-string-repeat.md)、[星号接收](yolov5/10d-starred-coordinate-assignment.md)和[逆序读取](yolov5/10e-reversed-detections.md)的具体核对题。讲过[中心位置与宽高](yolov5/10f-xyxy-to-center-width-height.md)后，当前继续[按原图尺寸取比例](yolov5/10g-box-coordinates-as-proportions.md)，其余问题保留在[待讲清单](../journal/2026/2026-12-06.md)，每节展示对应代码。
 
@@ -59,7 +59,7 @@ flowchart TD
 
 - 用自己的话解释一个候选框中每个数的意义，区分数据与 `shape`。
 - 在实际环境打印 `type(pred)`、主要预测张量的形状，以及 NMS 后单张图片结果的形状。
-- 已继续讲解 Annotator、标签显示开关与画框调用，下一组继续 imc、save_one_box 与裁剪保存路径；实际绘图、裁剪和检测运行仍待开展。
+- 已用合成数组核对 imc 副本和内存裁剪，真实图片裁剪保存、绘图和模型检测仍待开展。下一段为 detect.py 第 176–183 行的结果获取与窗口显示。
 - 后续再补充标注、训练与评价指标；每次实验保留运行条件、实际输出和未解决的问题。
 
 [初次阅读过程](../journal/2026/2026-11-30.md) · [最近学习过程](../journal/2026/2026-12-07.md) · [后续怎样持续记录](../docs/maintenance.md)
