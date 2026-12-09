@@ -1,227 +1,89 @@
-<h1 align="center">UTDR</h1>
+![UTDR 海洋观测手记封面，深蓝海水中的鱼群线稿](assets/images/utdr-cover.svg)
 
-<p align="center">
-  <b>水下目标识别与检测 · 学习手记</b><br>
-  <sub>从一张图像开始，记录概念、实验和自己的判断。</sub>
-</p>
+# 水下目标识别与检测 · 学习手记
 
-<p align="center">
-  <a href="#focus">研究兴趣</a> ·
-  <a href="#route">学习路线</a> ·
-  <a href="#yolov5">YOLOv5 阅读</a> ·
-  <a href="#journal">学习日志</a> ·
-  <a href="#resources">资料与目录</a> ·
-  <a href="#results">成果与总结</a>
-</p>
+一张鱼群照片里，近处的鱼轮廓清楚，远处的鱼几乎和海水融在一起。人能一条条认出来，程序怎样给每条鱼画框？我从一点 Python 起步，用这个仓库记录自己读懂代码、画出框、检查漏检的过程。
 
-<p align="center">
-  <img src="assets/images/baker-reef.jpg" width="900" alt="贝克岛珊瑚礁上方的鱼群，远处的鱼逐渐融入蓝色海水">
-  <br><sub>贝克岛珊瑚礁调查 · <a href="https://www.fisheries.noaa.gov/science-blog/sea-tales-deep-dives-and-shallow-reefs#schooling-jacks">Jeffrey Milisen / NOAA Fisheries</a></sub>
-</p>
-
-我是一名准研零学生，开始时只懂一点 Python，每天能学一两个小时。想借这个仓库，慢慢弄清楚计算机怎样从水下图像中认出海洋生物，又怎样在一幅复杂画面里找到它们。
-
-这里会留下每天的笔记、做错的题和跑过的实验。现在的内容还很基础；等独立实验做起来，我也希望这里能展示自己的结果，让别人看得懂我是怎么得出结论的。
-
-## 现在走到哪里了
-
-<!-- LEARNING:SUMMARY:START -->
-*最近记录 2026-12-07 · 13 篇笔记*
-<!-- LEARNING:SUMMARY:END -->
-
-目前一边复查**训练基础**，一边学习 **YOLOv5 目标检测**。按最新[源码学习路线](docs/learning-guide.md)，根据“仍未看懂”的反馈详细重讲[第一层 Conv](object_detection/yolov5/12-first-conv-step-by-step.md)，从配置参数追到 [1,3,640,640] → [1,32,320,320]。助手已核对局部前向，用户理解待反馈；完整网络与真实检测仍未运行。
-
-四点[教学实验](machine_learning/experiments/01_four_points/README.md)已由助手准备并运行，接下来读懂核心代码、解释实际结果，再尝试自己的运行与设置对照。独立训练与实际 YOLOv5 检测运行仍待开展。[查看学习路线与当前状态](docs/learning-guide.md)
+**[接着上次学](docs/yolov5-study-plan.md#next-session)　·　[看六阶段详细计划](docs/yolov5-study-plan.md)　·　[找一篇源码笔记](object_detection/README.md)　·　[翻学习日志](journal/README.md)**
 
 <a id="yolov5"></a>
 
-## 正在阅读：YOLOv5 怎样完成一次检测
+## 正在学什么
 
-**来源说明：当前目标检测学习基于 Ultralytics 的 [YOLOv5 原项目](https://github.com/ultralytics/yolov5)。** 本地阅读的是 v7.0 发布提交 [`915bbf2`](https://github.com/ultralytics/yolov5/commit/915bbf294bb74c859f0b41f1c23bc395014ea679)，源码发布日期为 2022-11-22。UTDR 用于记录学习过程；模型与推理实现来自上游，源码摘录的来源、固定版本链接与许可见[说明](object_detection/yolov5/source.md)。
+**第 2 阶段 · 网络结构 · YOLOv5s 的第一层卷积**
 
-| 这次追问的问题 | 阅读入口 |
+打开[第一层配置](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/models/yolov5s.yaml#L4-L16)，里面写着 `64`。再看[局部运行记录](object_detection/yolov5/12-first-conv-step-by-step.md)，一张 `640 × 640` 彩图经过这一层，输出却有 **32 张特征图**，每张 **320 × 320**。下次只解开这两个数字：哪个由通道配置决定，哪个由卷积窗口怎样移动决定？
+
+| 手头有什么 | 可以拿它做什么 |
 | --- | --- |
-| `path、im、im0s、vid_cap、s` 分别是什么？ | [数据加载器返回值](object_detection/yolov5/01-data-loader.md) |
-| 什么是张量，为什么归一化，`im[None]` 是什么？ | [张量与预处理](object_detection/yolov5/02-tensor-preprocessing.md) |
-| `with` 怎样调用计时对象？ | [上下文管理与 Profile](object_detection/yolov5/03-with-and-profile.md) |
-| 为什么做卷积，卷积核由谁确定？ | [卷积、特征与训练](object_detection/yolov5/04-convolution-and-training.md) |
-| 模型输出后为什么还要 NMS？ | [推理与候选框筛选](object_detection/yolov5/05-inference-and-nms.md) |
-| `5 + 类别数量` 是什么，返回的是数据还是形状？ | [pred 的内容与形状](object_detection/yolov5/06-prediction-shape.md) |
-| `enumerate(pred)` 和 `seen` 怎样记录图片序号与累计数量？ | [按图片遍历与计数](object_detection/yolov5/07-enumerate.md) |
-| `if webcam` 中为什么用 `[i]`，copy 与 getattr 是什么？ | [取得当前原图与帧标记](object_detection/yolov5/08-source-image-and-frame.md) |
-| 保存路径怎样拼接，gn 和 Annotator 有什么用途？ | [路径、尺寸与绘图准备](object_detection/yolov5/09-save-paths-and-annotation.md) |
-| 每个检测框怎样还原、写标签、绘制与裁剪？ | [逐框处理检测结果](object_detection/yolov5/10-process-detections.md) |
+| [第一层 Conv 分步笔记](object_detection/yolov5/12-first-conv-step-by-step.md) | 对照同一个输入，读懂配置如何变成 `self.conv(x)`。助手已用零张量验证单层形状，我的复述留到下一课。 |
+| [不用装 PyTorch 的尺寸练习](object_detection/yolov5/exercises/first_conv_shape.py) | 先猜输入边长换成 320 后，通道数与输出边长各是多少，再用 Python 核对。脚本只做算术。 |
+| [三个检测尺度](object_detection/yolov5/11-model-layout-and-three-scales.md) | 等首层讲清楚，沿着同一张图追到三个不同大小的网格，看看候选框从哪里来。 |
 
-当前记录来自问答、源码核对和小型计算，没有把讲解示例当作 YOLOv5 实验结果。先解决当前理解卡点，再根据反馈继续，不将已有讲解篇数当作掌握程度。
-
-[按主题查阅](object_detection/README.md) · [回看最近的学习过程](journal/2026/2026-12-07.md) · [后续记录方式](docs/maintenance.md)
-
-<a id="focus"></a>
-
-## 我想研究的：从看见到认出
-
-先用公开的海洋生物图像学习。这个方向里，我尤其关心**目标识别**：模型凭什么说这是一条鱼，又凭什么把它分到某个类别？认出一个大类和区分外形接近的物种，难度也不一样。
-
-“识别”是一个较宽泛的说法。在这里，先把它落到具体的分类问题上，再学习分类与位置判断怎样一起出现在检测结果里。
-
-| 想回答的问题 | 对应任务 | 结果应该长什么样 |
-| --- | --- | --- |
-| 给定一张主体明确的图片，它属于哪一类？ | 图像分类 | 一个类别，以及各类别的预测分数 |
-| 一张图里有哪些生物，它们在哪里？ | 目标检测 | 每个对象的位置框、类别和预测分数 |
-| 某个对象具体占了哪些像素？ | 图像分割 | 对象或类别对应的像素区域，后续按需要再学 |
-
-所以，“识别与检测一体化”首先要理解的是：一次检测结果里，可以同时有**位置与类别**。框画得合适、类别判断正确，是两个都需要检查的问题。这里的任务区分可结合[《动手学深度学习》的检测章节](https://zh.d2l.ai/chapter_computer-vision/object-detection-dataset.html)阅读。
-
-### 水下照片会把问题变得具体
-
-<table>
-  <tr>
-    <td width="50%" align="center" valign="middle">
-      <img src="assets/images/goby-camouflage.jpg" width="440" alt="一条虾虎鱼伏在海底，身上的斑纹与砂砾十分接近">
-    </td>
-    <td width="50%" align="center" valign="middle">
-      <img src="assets/images/swains-fish.jpg" width="440" alt="斯温斯岛附近的梭鱼群，画面中鱼的大小、朝向和遮挡程度各不相同">
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <b>轮廓藏在背景里</b><br>
-      <sub>这条虾虎鱼的斑纹与砂砾接近。找到它之后，还需要判断哪些特征能帮助分类。</sub>
-    </td>
-    <td valign="top">
-      <b>一幅画面里有很多对象</b><br>
-      <sub>鱼群中有远有近，也有遮挡。“图里有鱼”还没有回答每条鱼在哪里。</sub>
-    </td>
-  </tr>
-</table>
-
-<sub>左：Louise Giuseffi / NOAA Fisheries；右：Jeff Milisen / NOAA Fisheries。照片用于观察与说明，未经模型预测。[原文与素材说明](docs/design.md)</sub>
-
-后面看实验时，我想把注意力放在这些具体问题上：哪些类别总被认混，背景变化后还能不能认对，模糊或被遮住的对象该怎样描述。模型给出的高分，也需要和真实标签对照，才能知道它是否可靠。
+模型和推理源码来自 [Ultralytics YOLOv5](https://github.com/ultralytics/yolov5)。本手记固定阅读 [v7.0 · `915bbf2`](https://github.com/ultralytics/yolov5/tree/915bbf294bb74c859f0b41f1c23bc395014ea679)。UTDR 保存个人问答、练习与复核记录。[源码出处与许可](object_detection/yolov5/source.md)
 
 <a id="route"></a>
 
-## 接下来怎么学
+## 从一张图片，到一份检测报告
 
-学习顺序会按实际理解情况调整。每天能推进一个小问题就够了，下面几步也可以反复来回走。
+| 阶段 | 这一段要弄明白什么 | 阅读入口 |
+| --- | --- | --- |
+| 01　推理流程 | 一张图片怎样变成模型输入？框怎样回到原图？ | [张量与预处理](object_detection/yolov5/02-tensor-preprocessing.md) · [框坐标还原](object_detection/yolov5/10a-rescale-boxes-slowly.md) |
+| **02　网络结构** | **图片经过第一层，哪些数字变了？** | **[从这里继续](docs/yolov5-study-plan.md#next-session)** |
+| 03　预测框 | 为什么一张图会产生许多候选框？每个框里存了什么？ | [候选框与形状](object_detection/yolov5/06-prediction-shape.md) · [重复框筛选](object_detection/yolov5/05-inference-and-nms.md) |
+| 04　数据与标签 | 图像缩小、补边时，怎样让真实框也跟着移动？ | [数据与标签课次](docs/yolov5-study-plan.md#stage-4) |
+| 05　损失函数 | 有一条鱼时，哪些预测负责学它？框画偏了怎样计入误差？ | [损失函数课次](docs/yolov5-study-plan.md#stage-5) |
+| 06　训练和评估 | 参数何时更新？怎样用真实标注检查漏检和误检？ | [训练与评估课次](docs/yolov5-study-plan.md#stage-6) |
 
-### 先弄懂模型怎样学习
+[打开详细计划](docs/yolov5-study-plan.md)可以逐课查到源码、练习和自测。每天约 1～2 小时，一次追清一个问题。近期目标是能自己说明：在标准 YOLOv5s、输入一张 `640 × 640` 图、80 类的条件下，为什么预测会有 **25,200 行，每行 85 个数**。
 
-从样本、特征、标签和训练过程开始，接着学数据划分、过拟合与评价。遇到损失函数和梯度下降，再补相关的向量、概率和求导。我希望自己能解释一个公式在计算什么，知道某个结果是在什么条件下得到的。
+<a id="focus"></a>
 
-这一段会留下概念笔记和小例题。当前的[机器学习笔记](machine_learning/README.md)会继续往这里补。
+## 学这些代码，是为了看懂什么？
 
-### 用分类理解“识别”
+| ![伏在海底、斑纹与砂砾相近的虾虎鱼](assets/images/goby-camouflage.jpg) | ![大小不同、部分互相遮挡的梭鱼](assets/images/swains-fish.jpg) |
+| --- | --- |
+| **一条鱼藏在砂砾里。** 如果预测框只圈住深色条纹，怎样和标注比较，判断框画得准不准？ | **多条鱼挤在一起。** 两个紧挨着的框可能来自同一条鱼，也可能各自圈住一条。筛选后漏了谁？ |
 
-先在规模适中的教学数据上完成一次分类实验，读懂输入、标签、模型输出和训练曲线，再学习神经网络与卷积。之后根据数据条件，选择公开海洋生物资料做分类练习。
+左图由 Louise Giuseffi 拍摄，右图由 Jeff Milisen 拍摄，均来自 NOAA Fisheries。两张图供观察，尚未对它们运行模型。[摄影出处与原图](docs/design.md#摄影)
 
-除了一个总准确率，我还想看每个类别的表现，以及哪些类别容易互相认错。这个阶段希望留下第一份完整实验报告，里面有数据说明、实际结果和错误样本。
-
-### 把对象放回完整画面
-
-现在已经从 YOLOv5 推理代码开始接触目标框和检测结果，遇到张量、卷积等基础问题就停下来补充。后续会在公开民用海洋观测图像中，分别观察漏掉的对象、认错的类别和不合适的位置框。需要像素轮廓时，再进一步了解分割。
-
-这一阶段的成果会同时展示原图、标注和预测结果，并写清评价条件。现在还没有开始这部分实验。
-
-### 再决定要不要增加输入
-
-我最初就好奇，多模态数据融合会不会更好。这个问题先留着：照片、水下声音和声学图像记录的信息不同，两份资料也未必对应同一个时间、地点或对象。
-
-等单一图像的学习和数据说明做扎实后，再了解公开海洋观测中的其他传感器资料。是否继续做视频观察或多模态，取决于能拿到什么数据，以及它是否真的能回答一个具体问题。
-
-更细的主题顺序、每天的安排和阶段检查放在[学习路线](docs/learning-guide.md)。
-
-## 我准备怎样学习和记录
-
-我更想把时间花在理论理解上。一般先读一个概念，画图或手算一个小例子，再用少量代码核对。能解释输入输出、看懂关键计算、改一个设置并检查结果，是现阶段对代码的要求。
-
-AI 可以帮我写辅助代码、解释报错和整理表达。我需要自己判断数据怎么分、指标说明什么、结论有没有证据；笔记里也会保留自己的原始回答，方便以后回头看。
-
-每天大致留出 40～60 分钟学概念，20～30 分钟读代码或做小实验，最后用 10 分钟记下一个新理解和一个没弄懂的问题。时间不够就拆成两天，遇到公式也可以多停几天。
+从图像分类开始，可以先回答“这是什么生物”。目标检测多走一步，要为画面中每个对象给出位置和类别。等有了合适的标注，我想记录哪些鱼容易漏掉、哪些物种容易认错。像素级轮廓与水下声音留作后续方向。
 
 <a id="journal"></a>
 
 ## 学习日志
 
+<!-- LEARNING:SUMMARY:START -->
+*最近记录 2026-12-10 · 14 篇笔记*
+<!-- LEARNING:SUMMARY:END -->
+
 <!-- LEARNING:RECENT:START -->
+- 2026-12-10 · [重整学习首页，制定 YOLOv5 六阶段逐课计划](journal/2026/2026-12-10.md)
 - 2026-12-07 · [慢速重学：从逆序读取到坐标格式](journal/2026/2026-12-07.md)
 - 2026-12-06 · [慢速重学：逐个理解检测结果处理](journal/2026/2026-12-06.md)
-- 2026-12-05 · [检测框还原、逐框处理与结果保存](journal/2026/2026-12-05.md)
 <!-- LEARNING:RECENT:END -->
 
-按日期记录学到的问题、自己的理解和实验复盘，保留提问与纠错的过程，方便以后回看。
-
-[查看全部记录](journal/README.md)
-
-<details>
-<summary>每天怎样添加一篇笔记</summary>
-
-在仓库根目录生成当天的草稿。
-
-```powershell
-python scripts/new_entry.py --topic "今天学习的问题"
-```
-
-写完后，把文件顶部的 `status: draft` 改成 `status: recorded`，然后刷新日志和首页。
-
-```powershell
-python scripts/new_entry.py --refresh
-```
-
-首页显示最近三篇记录，完整历史保留在日志索引里。[完整更新说明](docs/maintenance.md) · [每日笔记模板](templates/daily.md)
-
-</details>
+[全部日期](journal/README.md) · [为什么这样安排学习顺序](docs/learning-guide.md) · [如何新增记录](docs/maintenance.md)
 
 <a id="resources"></a>
 
-## 资料与仓库目录
-
-先围绕一份主教材学习，遇到实现细节再查官方文档。后续读过的论文，也会记录它回答了什么问题、用了什么数据，以及哪些结论我还没有验证。
-
-| 资料 | 准备怎样使用 |
-| --- | --- |
-| [《动手学深度学习》中文版](https://zh.d2l.ai/) | 主教材，按当前主题选择基础、数学与图像章节 |
-| [PyTorch 基础教程](https://docs.pytorch.org/tutorials/beginner/basics/intro.html) | 开始神经网络实验时，对照理解数据和训练过程 |
-| [Ultralytics YOLOv5](https://github.com/ultralytics/yolov5) | 当前 `detect.py` 推理源码阅读的来源；[版本与许可说明](object_detection/yolov5/source.md) |
-| [TorchVision 检测教程](https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html) | 分类基础之后再读，先认识标注和输出的结构 |
-| [MBARI · FathomNet](https://www.mbari.org/data/fathomnet/) | 后续调查海洋生物图像与标注的入口，尚未选定实验数据 |
-
-选数据时，会先记下来源和使用许可，再看类别、标注方式与采集背景。首页的照片是阅读配图；后续的训练与评价数据，会另写数据说明。
-
 <details>
-<summary>仓库里的内容放在哪里</summary>
+<summary><strong>按问题找资料</strong>　Python、图像数组、训练基础与海洋数据</summary>
 
-| 入口 | 内容 |
+| 我卡在哪里 | 从哪里读起 |
 | --- | --- |
-| [journal](journal/README.md) | 按日期保存的理解、练习与纠错 |
-| [python_basic](python_basic/README.md) | 早期 Python 练习，遇到语法问题时回查 |
-| [numpy_basic](numpy_basic/README.md) | 图像数组、索引与裁剪示例 |
-| [machine_learning](machine_learning/README.md) | 理论学习与已有读书笔记 |
-| [object_detection](object_detection/README.md) | YOLOv5 源码阅读、张量、卷积与检测输出笔记 |
-| [showcase](showcase/README.md) | 有证据的阶段成果与总结 |
-| [templates](templates/daily.md) | 每日笔记和[实验报告模板](templates/result.md) |
-
-新实验会单独保存数据说明、运行方法与结果，完成后再从首页和成果档案链接过去。[历史路线归档](docs/archive/README-before-2026-11-24.md)保留了早期的想法。
+| 读不懂索引、循环或图像切片 | [Python 练习](python_basic/README.md) · [NumPy 图像数组](numpy_basic/README.md) |
+| 不清楚权重、损失和参数更新的关系 | [机器学习主题笔记](machine_learning/README.md) · [PyTorch 基础教程](https://docs.pytorch.org/tutorials/beginner/basics/intro.html) |
+| 想找到之前问过的某一行代码 | [目标检测笔记总目录](object_detection/README.md)，包含计时、帧号、保存标签和逐框处理 |
+| 准备了解公开的海洋生物图像 | [MBARI 的 FathomNet 介绍](https://www.mbari.org/data/fathomnet/)；实际选用前再核对数据许可、类别与标注 |
+| 准备记录一次真实实验 | [实验报告模板](templates/result.md) · [阶段档案](showcase/README.md) |
 
 </details>
 
 <a id="results"></a>
 
-## 成果与阶段总结
+## 实验与阶段成果
 
-这里会逐步整理独立实验、海洋生物识别结果和阶段复盘。每份报告保留数据说明、运行方法与错误分析，让结果有据可查。
+[四点分类教学实验](machine_learning/experiments/01_four_points/README.md)已经有可复查的代码、训练记录和参数快照。实验由助手运行，四个点全部用于训练。独立复现、完整 YOLOv5 推理与真实水下检测仍待完成。
 
-**当前阶段 · 训练基础与检测源码阅读**
-
-正在对照教学实验理解训练流程，并阅读 YOLOv5 推理源码。学习过程与练习收录在[学习日志](journal/README.md)，详细进展见[阶段档案](showcase/README.md)。
-
-| 计划成果 | 完成后展示的内容 | 目前状态 |
-| --- | --- | --- |
-| 第一份独立分类实验报告 | 数据划分、结果、混淆情况与错误样本 | 待开始 |
-| 海洋生物图像识别记录 | 类别说明、真实预测图与容易认错的情况 | 待选数据 |
-| 完整画面的检测观察 | 标注与预测的对照，漏检和错分的分析 | 待开展实验 |
-| 阶段回顾 | 独立完成了什么，哪些判断改变了，仍有哪些局限 | 随实验积累 |
-
----
-
-<sub>UTDR · 持续更新的个人学习记录。照片署名、来源与动画说明见[素材说明](docs/design.md)。</sub>
+下一份想写的报告会把**同一张图的真实标注与预测放在一起**，标出一处值得解释的命中、漏检或误检，再写清权重、阈值和图片来源。[结项步骤](docs/yolov5-study-plan.md#capstone) · [已有成果与证据](showcase/README.md)

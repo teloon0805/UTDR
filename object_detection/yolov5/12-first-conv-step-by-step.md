@@ -151,3 +151,13 @@ def forward(self, x):
 用户最新反馈表示未理解上一段，按基础重新讲；本轮没有用户独立回答，不记为已掌握。理解核对先只问本模型首层实际输出通道数，等反馈后决定是否继续 BatchNorm/激活或再拆卷积。
 
 来源：[首层配置及宽度系数](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/models/yolov5s.yaml#L4-L16)、[Conv 的参数与实现](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/models/common.py#L34-L57)、[通道调整](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/models/yolo.py#L309-L328)。[来源与许可说明](source.md)。
+
+## 自己再算一遍
+
+假设还是这一层，输入换成一张边长 320 的彩色图。先在纸上写出输出的四个数，并圈出你认为会随图片边长改变的两个数。然后在 UTDR 仓库根目录运行：
+
+```bash
+python object_detection/yolov5/exercises/first_conv_shape.py --side 320
+```
+
+这个[小练习](exercises/first_conv_shape.py)只用 Python 做尺寸运算。把命令里的 320 换成 640，就能和前文已运行的单层前向对照。下一次可以从[逐课计划的当前课](../../docs/yolov5-study-plan.md#next-session)接着读。

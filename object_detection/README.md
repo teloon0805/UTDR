@@ -2,6 +2,8 @@
 
 [← 返回首页](../README.md) · [按日期回看](../journal/README.md)
 
+**找下一课**可以直接打开[六阶段学习计划](../docs/yolov5-study-plan.md)或[当前的首层卷积练习](../docs/yolov5-study-plan.md#next-session)。下方的主题目录适合按自己的问题回查。
+
 从阅读 YOLOv5 的 `detect.py` 开始，把 Python 语法、张量、卷积和检测输出联系起来。当前围绕检测问题选择关键代码，脚本配套实现按需查阅。这里按主题整理知识，日志保留提问顺序、理解变化和待验证的问题。
 
 ## 代码来源
