@@ -10,12 +10,13 @@
 
 ## 正在学什么
 
-**第 2 阶段 · 网络结构 · YOLOv5s 的第一层卷积**
+**第 2 阶段 · 网络结构 · 创建 Conv，再把数据交给它**
 
-打开[第一层配置](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/models/yolov5s.yaml#L4-L16)，里面写着 `64`。再看[局部运行记录](object_detection/yolov5/12-first-conv-step-by-step.md)，一张 `640 × 640` 彩图经过这一层，输出却有 **32 张特征图**，每张 **320 × 320**。下次只解开这两个数字：哪个由通道配置决定，哪个由卷积窗口怎样移动决定？
+从[第一层的配置与输出](object_detection/yolov5/12-first-conv-step-by-step.md)接着读[部件在哪里创建](object_detection/yolov5/13-conv-init-and-forward.md)。本课把 `Conv(...)`、`__init__()` 和 `layer(x)` 接起来，用同一个模块追踪“准备部件”和“处理图片”两个时刻。助手已运行局部核对，学习者理解待反馈。
 
 | 手头有什么 | 可以拿它做什么 |
 | --- | --- |
+| [当前课：创建部件与 forward](object_detection/yolov5/13-conv-init-and-forward.md) | 找到 `self.conv`、`self.bn`、`self.act` 的来源，判断第二张图传入时会发生什么。 |
 | [第一层 Conv 分步笔记](object_detection/yolov5/12-first-conv-step-by-step.md) | 对照同一个输入，读懂配置如何变成 `self.conv(x)`。助手已用零张量验证单层形状，我的复述留到下一课。 |
 | [不用装 PyTorch 的尺寸练习](object_detection/yolov5/exercises/first_conv_shape.py) | 先猜输入边长换成 320 后，通道数与输出边长各是多少，再用 Python 核对。脚本只做算术。 |
 | [三个检测尺度](object_detection/yolov5/11-model-layout-and-three-scales.md) | 等首层讲清楚，沿着同一张图追到三个不同大小的网格，看看候选框从哪里来。 |
@@ -54,13 +55,13 @@
 ## 学习日志
 
 <!-- LEARNING:SUMMARY:START -->
-*最近记录 2026-12-10 · 14 篇笔记*
+*最近记录 2026-12-11 · 15 篇笔记*
 <!-- LEARNING:SUMMARY:END -->
 
 <!-- LEARNING:RECENT:START -->
+- 2026-12-11 · [接续第一层 Conv，理解部件创建与 forward](journal/2026/2026-12-11.md)
 - 2026-12-10 · [重整学习首页，制定 YOLOv5 六阶段逐课计划](journal/2026/2026-12-10.md)
 - 2026-12-07 · [慢速重学：从逆序读取到坐标格式](journal/2026/2026-12-07.md)
-- 2026-12-06 · [慢速重学：逐个理解检测结果处理](journal/2026/2026-12-06.md)
 <!-- LEARNING:RECENT:END -->
 
 [全部日期](journal/README.md) · [为什么这样安排学习顺序](docs/learning-guide.md) · [如何新增记录](docs/maintenance.md)
