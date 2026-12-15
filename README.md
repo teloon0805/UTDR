@@ -10,13 +10,14 @@
 
 ## 正在学什么
 
-**第 2 阶段 · 网络结构 · 创建 Conv，再把数据交给它**
+**第 2 阶段重新开始 · 先读配置，边读源码边提问**
 
-从[第一层的配置与输出](object_detection/yolov5/12-first-conv-step-by-step.md)接着读[部件在哪里创建](object_detection/yolov5/13-conv-init-and-forward.md)。本课把 `Conv(...)`、`__init__()` 和 `layer(x)` 接起来，用同一个模块追踪“准备部件”和“处理图片”两个时刻。助手已运行局部核对，学习者理解待反馈。
+按 2026-12-15 的新安排，从 `models/yolov5s.yaml` 第 4–15 行重新阅读。先看全局设置和第一层配置，再到 `models/common.py` 找 Conv 的实现。由学习者边读边提问，每次沿着一小段源码解释。[当前阅读位置和后续顺序](docs/yolov5-stage-2-reading.md)
 
 | 手头有什么 | 可以拿它做什么 |
 | --- | --- |
-| [当前课：创建部件与 forward](object_detection/yolov5/13-conv-init-and-forward.md) | 找到 `self.conv`、`self.bn`、`self.act` 的来源，判断第二张图传入时会发生什么。 |
+| [第二阶段源码阅读位置](docs/yolov5-stage-2-reading.md) | 从 YAML 的设置和首层配置开始，找到每个模块的实现后，按自己的问题逐段阅读。 |
+| [创建部件与 forward](object_detection/yolov5/13-conv-init-and-forward.md) | 回查 `self.conv`、`self.bn`、`self.act` 的来源及模块调用。 |
 | [第一层 Conv 分步笔记](object_detection/yolov5/12-first-conv-step-by-step.md) | 对照同一个输入，读懂配置如何变成 `self.conv(x)`。助手已用零张量验证单层形状，我的复述留到下一课。 |
 | [不用装 PyTorch 的尺寸练习](object_detection/yolov5/exercises/first_conv_shape.py) | 先猜输入边长换成 320 后，通道数与输出边长各是多少，再用 Python 核对。脚本只做算术。 |
 | [三个检测尺度](object_detection/yolov5/11-model-layout-and-three-scales.md) | 等首层讲清楚，沿着同一张图追到三个不同大小的网格，看看候选框从哪里来。 |
@@ -55,13 +56,13 @@
 ## 学习日志
 
 <!-- LEARNING:SUMMARY:START -->
-*最近记录 2026-12-11 · 15 篇笔记*
+*最近记录 2026-12-15 · 16 篇笔记*
 <!-- LEARNING:SUMMARY:END -->
 
 <!-- LEARNING:RECENT:START -->
+- 2026-12-15 · [第二阶段重新开始，按源码位置边读边问](journal/2026/2026-12-15.md)
 - 2026-12-11 · [接续第一层 Conv，理解部件创建与 forward](journal/2026/2026-12-11.md)
 - 2026-12-10 · [重整学习首页，制定 YOLOv5 六阶段逐课计划](journal/2026/2026-12-10.md)
-- 2026-12-07 · [慢速重学：从逆序读取到坐标格式](journal/2026/2026-12-07.md)
 <!-- LEARNING:RECENT:END -->
 
 [全部日期](journal/README.md) · [为什么这样安排学习顺序](docs/learning-guide.md) · [如何新增记录](docs/maintenance.md)
