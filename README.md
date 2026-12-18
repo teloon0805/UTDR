@@ -12,7 +12,7 @@
 
 **第 2 阶段 · 由助手逐段带读，从配置里的三个设置开始**
 
-按 2026-12-16“自己看不太明白”的反馈，由助手直接讲解[配置里的三个设置](object_detection/yolov5/14-config-classes-depth-width.md)，结合例子区分类别数量、重复次数和特征通道数，再接首层 `64 × 0.50 = 32`。本轮已核对源码与算术，用户理解待反馈。[后续源码位置](docs/yolov5-stage-2-reading.md)
+由助手逐段讲解[配置里的三个设置](object_detection/yolov5/14-config-classes-depth-width.md)。2026-12-18 继续解释“为什么通道数按 8 的倍数对齐”，结合 GPU 效率说明与 `30 → 32、33 → 40` 的实际标量计算。用户理解待反馈，之后接首层的核大小、步长和填充。[后续源码位置](docs/yolov5-stage-2-reading.md)
 
 | 手头有什么 | 可以拿它做什么 |
 | --- | --- |
@@ -57,13 +57,13 @@
 ## 学习日志
 
 <!-- LEARNING:SUMMARY:START -->
-*最近记录 2026-12-16 · 17 篇笔记*
+*最近记录 2026-12-18 · 18 篇笔记*
 <!-- LEARNING:SUMMARY:END -->
 
 <!-- LEARNING:RECENT:START -->
+- 2026-12-18 · [为什么输出通道数要按 8 的倍数对齐](journal/2026/2026-12-18.md)
 - 2026-12-16 · [由助手直接带读，认识配置中的类别数与深度宽度](journal/2026/2026-12-16.md)
 - 2026-12-15 · [第二阶段重新开始，按源码位置边读边问](journal/2026/2026-12-15.md)
-- 2026-12-11 · [接续第一层 Conv，理解部件创建与 forward](journal/2026/2026-12-11.md)
 <!-- LEARNING:RECENT:END -->
 
 [全部日期](journal/README.md) · [为什么这样安排学习顺序](docs/learning-guide.md) · [如何新增记录](docs/maintenance.md)
