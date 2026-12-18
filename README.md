@@ -10,13 +10,14 @@
 
 ## 正在学什么
 
-**第 2 阶段 · 由助手逐段带读，从配置里的三个设置开始**
+**第 2 阶段 · 第一层的核大小、步长与填充**
 
-由助手逐段讲解[配置里的三个设置](object_detection/yolov5/14-config-classes-depth-width.md)。2026-12-18 继续解释“为什么通道数按 8 的倍数对齐”，结合 GPU 效率说明与 `30 → 32、33 → 40` 的实际标量计算。用户理解待反馈，之后接首层的核大小、步长和填充。[后续源码位置](docs/yolov5-stage-2-reading.md)
+从[配置与通道对齐](object_detection/yolov5/14-config-classes-depth-width.md)接回[第一层的 6、2、2](object_detection/yolov5/12-first-conv-step-by-step.md#kernel-stride-padding)。沿着同一张 `640 × 640` 彩图，逐段读配置并计算为什么输出为 `[1,32,320,320]`。本轮复查源码和算术，用户理解待反馈，下一步接 Conv 的 Python 实现。[后续源码位置](docs/yolov5-stage-2-reading.md)
 
 | 手头有什么 | 可以拿它做什么 |
 | --- | --- |
-| [当前小节：类别数、深度和宽度](object_detection/yolov5/14-config-classes-depth-width.md) | 结合鱼、虾、蟹的任务例子认识类别数，再看重复次数和通道数各由哪个设置控制。 |
+| [当前小节：核大小、步长和填充](object_detection/yolov5/12-first-conv-step-by-step.md#kernel-stride-padding) | 看懂首层参数中的 6、2、2，数出补边后卷积窗口的位置，解释输出的高和宽。 |
+| [类别数、深度和宽度](object_detection/yolov5/14-config-classes-depth-width.md) | 回查三个全局设置，以及通道为什么按 8 的倍数对齐。 |
 | [第二阶段源码阅读位置](docs/yolov5-stage-2-reading.md) | 从 YAML 的设置和首层配置开始，找到每个模块的实现后，按自己的问题逐段阅读。 |
 | [创建部件与 forward](object_detection/yolov5/13-conv-init-and-forward.md) | 回查 `self.conv`、`self.bn`、`self.act` 的来源及模块调用。 |
 | [第一层 Conv 分步笔记](object_detection/yolov5/12-first-conv-step-by-step.md) | 对照同一个输入，读懂配置如何变成 `self.conv(x)`。助手已用零张量验证单层形状，我的复述留到下一课。 |

@@ -22,9 +22,9 @@
 贯穿练习用一张**假设的 640×640 图片**。先看一张图的形状，再假设图中有一个行人，左上角在 `(80,160)`、右下角在 `(240,320)`。横坐标从左向右增大，纵坐标从上向下增大。下文用这一个框串起标签、训练与评价。实际运行时保留真实图片的尺寸和真实结果。
 
 <a id="next-session"></a>
-## 当前小节：配置里的三个设置
+## 当前小节：第一层的核大小、步长与填充
 
-助手先讲 [yolov5s.yaml 第 4–6 行](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/models/yolov5s.yaml#L4-L6)，结合首层设置解释类别数、重复次数和特征通道。配套[本节笔记](../object_detection/yolov5/14-config-classes-depth-width.md)用具体数字连接配置与作用。按反馈再继续首层的四个字段和核大小、步长、填充，随后进入 Conv 实现。[第二阶段阅读表](yolov5-stage-2-reading.md)保留后续位置。
+2026-12-18 用户在通道对齐讲解后请求“继续”。当前读首层配置的四个字段及[核大小、步长与填充](../object_detection/yolov5/12-first-conv-step-by-step.md#kernel-stride-padding)，用同一个固定输入解释 [1,3,640,640] → [1,32,320,320]。核对公式里的 +1，然后按反馈进入 Conv 实现。之前的[三个全局设置与通道对齐](../object_detection/yolov5/14-config-classes-depth-width.md)保留作回查，[第二阶段阅读表](yolov5-stage-2-reading.md)保留后续位置。
 
 ### 12 月 11 日的安排与已有笔记
 
