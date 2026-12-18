@@ -10,13 +10,14 @@
 
 ## 正在学什么
 
-**第 2 阶段 · 第一层的核大小、步长与填充**
+**第 2 阶段 · 先读懂图片数量、通道数、高和宽**
 
-从[配置与通道对齐](object_detection/yolov5/14-config-classes-depth-width.md)接回[第一层的 6、2、2](object_detection/yolov5/12-first-conv-step-by-step.md#kernel-stride-padding)。沿着同一张 `640 × 640` 彩图，逐段读配置并计算为什么输出为 `[1,32,320,320]`。本轮复查源码和算术，用户理解待反馈，下一步接 Conv 的 Python 实现。[后续源码位置](docs/yolov5-stage-2-reading.md)
+用户对 `[1,3,640,640] → [1,32,320,320]` 的含义提出疑问，当前先补充[形状的四个位置](object_detection/yolov5/12-first-conv-step-by-step.md#shape-basics)。用同一张图片解释三个颜色通道和 32 张特征数值表，读清数量、高和宽后，再回到首层尺寸计算与 Python 实现。理解状态待反馈。[后续源码位置](docs/yolov5-stage-2-reading.md)
 
 | 手头有什么 | 可以拿它做什么 |
 | --- | --- |
-| [当前小节：核大小、步长和填充](object_detection/yolov5/12-first-conv-step-by-step.md#kernel-stride-padding) | 看懂首层参数中的 6、2、2，数出补边后卷积窗口的位置，解释输出的高和宽。 |
+| [当前小节：形状的四个数](object_detection/yolov5/12-first-conv-step-by-step.md#shape-basics) | 从一张彩色图的三张颜色数值表，接到同一张图片的 32 张特征数值表，逐个读清四个位置。 |
+| [核大小、步长和填充](object_detection/yolov5/12-first-conv-step-by-step.md#kernel-stride-padding) | 回查首层参数中的 6、2、2，以及输出高和宽的计算。 |
 | [类别数、深度和宽度](object_detection/yolov5/14-config-classes-depth-width.md) | 回查三个全局设置，以及通道为什么按 8 的倍数对齐。 |
 | [第二阶段源码阅读位置](docs/yolov5-stage-2-reading.md) | 从 YAML 的设置和首层配置开始，找到每个模块的实现后，按自己的问题逐段阅读。 |
 | [创建部件与 forward](object_detection/yolov5/13-conv-init-and-forward.md) | 回查 `self.conv`、`self.bn`、`self.act` 的来源及模块调用。 |
