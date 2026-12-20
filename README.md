@@ -10,9 +10,9 @@
 
 ## 正在学什么
 
-**第 2 阶段 · 第一层卷积怎样算出 32 个特征通道**
+**第 2 阶段 · BatchNorm 如何调整特征值**
 
-接着形状的四个位置，读到 `common.py` 中的 `nn.Conv2d`。用同一张图解释一个窗口如何结合三个颜色通道，算出对应 32 张特征图的值。已用手工权重运行单个卷积部件核对，学习者理解待反馈。[一个位置怎样算出 32 个特征值](object_detection/yolov5/12-first-conv-step-by-step.md#conv-output-channels)
+学习者已答对通道数的小题。`c2=16` 时每个输出位置有 16 个特征值。现在回到首层的 32 个通道，用一张只有两个数的特征图说明 `self.bn` 怎样调整数值。已核对训练模式下的局部结果。[BatchNorm 本节笔记](object_detection/yolov5/15-batchnorm-per-channel.md)
 
 2026-12-20 补充[这一轮的结束点与剩余范围](docs/yolov5-study-plan.md#finish-line)。以读通核心流程、完成一次小型训练与验证、解释实际结果作为本轮收尾，时间预算按当前基础与可用学习时间粗估。
 

@@ -45,9 +45,9 @@
 贯穿练习用一张**假设的 640×640 图片**。先看一张图的形状，再假设图中有一个行人，左上角在 `(80,160)`、右下角在 `(240,320)`。横坐标从左向右增大，纵坐标从上向下增大。下文用这一个框串起标签、训练与评价。实际运行时保留真实图片的尺寸和真实结果。
 
 <a id="next-session"></a>
-## 当前小节，卷积怎样产生新的通道
+## 当前小节，BatchNorm 怎样调整特征值
 
-2026-12-20 用户回复“继续吧”，接着读 `nn.Conv2d`，看[一个位置怎样产生 32 个特征值](../object_detection/yolov5/12-first-conv-step-by-step.md#conv-output-channels)。用一张 `640×640` 的彩色图说明，输出的每个特征通道都有一组权重，同一组在各位置重复使用。用户理解待反馈，下一步按需要回查卷积窗口或接到 BatchNorm 与激活。若对四个数的次序仍有疑问，可以回看 2026-12-18 补充的[形状基础](../object_detection/yolov5/12-first-conv-step-by-step.md#shape-basics)。[第二阶段阅读表](yolov5-stage-2-reading.md)
+2026-12-20 学习者答对 `c2=16` 时每个输出位置有 16 个特征值。现在跟着 `forward()` 的顺序读 `self.bn`，先用 `[1,3]` 理解一个通道怎样减平均值和调整数值尺度，再回到首层 `[1,32,320,320]`。之后按反馈读激活模块。需要复习时可回查[输出通道的来源](../object_detection/yolov5/12-first-conv-step-by-step.md#conv-output-channels)和[形状基础](../object_detection/yolov5/12-first-conv-step-by-step.md#shape-basics)。[BatchNorm 本节笔记](../object_detection/yolov5/15-batchnorm-per-channel.md)
 
 ### 12 月 11 日的安排与已有笔记
 
