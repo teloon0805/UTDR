@@ -14,6 +14,8 @@
 
 用户对 `[1,3,640,640] → [1,32,320,320]` 的含义提出疑问，当前先补充[形状的四个位置](object_detection/yolov5/12-first-conv-step-by-step.md#shape-basics)。用同一张图片解释三个颜色通道和 32 张特征数值表，读清数量、高和宽后，再回到首层尺寸计算与 Python 实现。理解状态待反馈。[后续源码位置](docs/yolov5-stage-2-reading.md)
 
+2026-12-20 补充[这一轮的结束点与剩余范围](docs/yolov5-study-plan.md#finish-line)。以读通核心流程、完成一次小型训练与验证、解释实际结果作为本轮收尾，时间预算按当前基础与可用学习时间粗估。
+
 | 手头有什么 | 可以拿它做什么 |
 | --- | --- |
 | [当前小节：形状的四个数](object_detection/yolov5/12-first-conv-step-by-step.md#shape-basics) | 从一张彩色图的三张颜色数值表，接到同一张图片的 32 张特征数值表，逐个读清四个位置。 |
@@ -59,13 +61,13 @@
 ## 学习日志
 
 <!-- LEARNING:SUMMARY:START -->
-*最近记录 2026-12-18 · 18 篇笔记*
+*最近记录 2026-12-20 · 19 篇笔记*
 <!-- LEARNING:SUMMARY:END -->
 
 <!-- LEARNING:RECENT:START -->
+- 2026-12-20 · [明确这轮 YOLOv5 学习的结束点和剩余范围](journal/2026/2026-12-20.md)
 - 2026-12-18 · [为什么输出通道数要按 8 的倍数对齐](journal/2026/2026-12-18.md)
 - 2026-12-16 · [由助手直接带读，认识配置中的类别数与深度宽度](journal/2026/2026-12-16.md)
-- 2026-12-15 · [第二阶段重新开始，按源码位置边读边问](journal/2026/2026-12-15.md)
 <!-- LEARNING:RECENT:END -->
 
 [全部日期](journal/README.md) · [为什么这样安排学习顺序](docs/learning-guide.md) · [如何新增记录](docs/maintenance.md)
