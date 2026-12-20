@@ -49,7 +49,7 @@
 <a id="next-session"></a>
 ## 当前小节，从单图检测结果读代码
 
-学习者已答对类别不同的框无法匹配。当前沿用同一张 COCO128 图的两次检测，按真实标注总数和实际匹配数计算召回率。后续再理解精确率与 AP。先前关于 BatchNorm 的阅读位置保留在下面。[同图召回率例子](../object_detection/yolov5/16-first-clean-detection.md#single-image-recall)
+学习者已答对固定条件下正确找到 3 个、人工标注有 5 个时的召回率为 60%。当前补上模型报出 4 个框的教学条件，用同样的 3 个正确匹配计算精确率，先分清两个分母再接 AP。先前关于 BatchNorm 的阅读位置保留在下面。[精确率与召回率](../object_detection/yolov5/16-first-clean-detection.md#precision-and-recall)
 
 ### 网络结构回查，BatchNorm 怎样调整特征值
 
