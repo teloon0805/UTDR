@@ -49,7 +49,7 @@
 <a id="next-session"></a>
 ## 当前小节，从单图检测结果读代码
 
-先用 COCO128 的一个有标注的样例追踪模型预测、NMS 与原图坐标。试着解释模型的置信度分数和预测框与真实框的 IoU 分别在衡量什么。先前关于 BatchNorm 的阅读位置保留在下面。[单图教学笔记](../object_detection/yolov5/16-first-clean-detection.md)
+学习者已正确指出 0.858 来自预测框和标注框的比较。接着用同一张图实测置信度门槛 0.25 与 0.50 时的输出，读源码如何按分数保留预测。先前关于 BatchNorm 的阅读位置保留在下面。[同图阈值对照](../object_detection/yolov5/16-first-clean-detection.md#confidence-threshold)
 
 ### 网络结构回查，BatchNorm 怎样调整特征值
 
