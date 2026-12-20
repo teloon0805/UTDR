@@ -10,9 +10,9 @@
 
 ## 正在学什么
 
-**第 2 阶段 · BatchNorm 如何调整特征值**
+**实践进度 · 已运行一次带标注的单图检测**
 
-学习者已答对通道数的小题。`c2=16` 时每个输出位置有 16 个特征值。现在回到首层的 32 个通道，用一张只有两个数的特征图说明 `self.bn` 怎样调整数值。已核对训练模式下的局部结果。[BatchNorm 本节笔记](object_detection/yolov5/15-batchnorm-per-channel.md)
+助手用 YOLOv5s v7.0 在 CPU 上运行了一张有真实标注的 COCO128 教学图。模型筛选后保留一个狗框，置信度约 0.409，和人工标注的 IoU 约 0.858。接下来围绕真实输出读预测、筛选和坐标。学习者的通道数小题已答对，BatchNorm 笔记可随时回查。[单图推理和标注对照](object_detection/yolov5/16-first-clean-detection.md)
 
 2026-12-20 补充[这一轮的结束点与剩余范围](docs/yolov5-study-plan.md#finish-line)。以读通核心流程、完成一次小型训练与验证、解释实际结果作为本轮收尾，时间预算按当前基础与可用学习时间粗估。
 
@@ -91,6 +91,6 @@
 
 ## 实验与阶段成果
 
-[四点分类教学实验](machine_learning/experiments/01_four_points/README.md)已经有可复查的代码、训练记录和参数快照。实验由助手运行，四个点全部用于训练。独立复现、完整 YOLOv5 推理与真实水下检测仍待完成。
+[四点分类教学实验](machine_learning/experiments/01_four_points/README.md)已有可复查的代码、训练记录和参数快照。目标检测已完成一次助手运行的[单图推理和标注对照](object_detection/yolov5/16-first-clean-detection.md)。学习者独立复现和真实水下检测仍待开展。
 
 下一份想写的报告会把**同一张图的真实标注与预测放在一起**，标出一处值得解释的命中、漏检或误检，再写清权重、阈值和图片来源。[结项步骤](docs/yolov5-study-plan.md#capstone) · [已有成果与证据](showcase/README.md)
