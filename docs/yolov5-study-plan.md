@@ -49,7 +49,7 @@
 <a id="next-session"></a>
 ## 当前小节，从单图检测结果读代码
 
-学习者已正确指出 0.858 来自预测框和标注框的比较。接着用同一张图实测置信度门槛 0.25 与 0.50 时的输出，读源码如何按分数保留预测。先前关于 BatchNorm 的阅读位置保留在下面。[同图阈值对照](../object_detection/yolov5/16-first-clean-detection.md#confidence-threshold)
+学习者已正确辨认预测框与标注框的 IoU，并答对分数 0.408919 可以通过 0.40 的置信度门槛。当前接到 `val.py` 的局部匹配代码，通过同一对框理解类别和 IoU 两个条件。先前关于 BatchNorm 的阅读位置保留在下面。[同图匹配核对](../object_detection/yolov5/16-first-clean-detection.md#matching-iou-threshold)
 
 ### 网络结构回查，BatchNorm 怎样调整特征值
 

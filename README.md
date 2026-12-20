@@ -10,9 +10,9 @@
 
 ## 正在学什么
 
-**实践进度 · 对照同一张图的两个置信度门槛**
+**实践进度 · 用真实标注核对预测框**
 
-学习者正确指出 0.858 是狗的预测框与人工框的 IoU。助手在同一张 COCO128 教学图上实测，置信度门槛 0.25 时保留一个狗框，门槛 0.50 时保留零个框。接着用这个对照读分数筛选条件。[同图阈值对照](object_detection/yolov5/16-first-clean-detection.md#confidence-threshold)
+学习者已答对分数 0.408919 可以通过 0.40 的置信度门槛。现在读 `val.py`，用同一个预测框和真实标注核对类别与位置。实测 IoU 约 0.858，在匹配门槛 0.50、0.75 时匹配，门槛 0.90 时未匹配。[同图匹配核对](object_detection/yolov5/16-first-clean-detection.md#matching-iou-threshold)
 
 2026-12-20 补充[这一轮的结束点与剩余范围](docs/yolov5-study-plan.md#finish-line)。以读通核心流程、完成一次小型训练与验证、解释实际结果作为本轮收尾，时间预算按当前基础与可用学习时间粗估。
 
