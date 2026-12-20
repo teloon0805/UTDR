@@ -49,7 +49,7 @@
 <a id="next-session"></a>
 ## 当前小节，从单图检测结果读代码
 
-学习者已正确辨认预测框与标注框的 IoU，并答对分数 0.408919 可以通过 0.40 的置信度门槛。当前接到 `val.py` 的局部匹配代码，通过同一对框理解类别和 IoU 两个条件。先前关于 BatchNorm 的阅读位置保留在下面。[同图匹配核对](../object_detection/yolov5/16-first-clean-detection.md#matching-iou-threshold)
+学习者已答对类别不同的框无法匹配。当前沿用同一张 COCO128 图的两次检测，按真实标注总数和实际匹配数计算召回率。后续再理解精确率与 AP。先前关于 BatchNorm 的阅读位置保留在下面。[同图召回率例子](../object_detection/yolov5/16-first-clean-detection.md#single-image-recall)
 
 ### 网络结构回查，BatchNorm 怎样调整特征值
 
