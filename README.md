@@ -12,7 +12,7 @@
 
 **实践进度 · 从 P-R 曲线读懂 AP**
 
-沿用 5 个真实目标、4 个预测框的教学例子，画出 P-R 曲线上的原始点和 YOLOv5 v7.0 算 AP 时使用的面积。当前先理解 `AP@0.50` 中的 0.50 指 IoU 匹配门槛。 [AP 教学图与源码](object_detection/yolov5/16-first-clean-detection.md#average-precision)
+根据学习者反馈，回到 5 个真实目标的教学例子，先数两档置信度下报了几个框、找到几个真实目标以及漏了几个，再理解 AP 为何汇总多组结果。 [AP 入门问答](object_detection/yolov5/16-first-clean-detection.md#why-use-ap)
 
 2026-12-20 补充[这一轮的结束点与剩余范围](docs/yolov5-study-plan.md#finish-line)。以读通核心流程、完成一次小型训练与验证、解释实际结果作为本轮收尾，时间预算按当前基础与可用学习时间粗估。
 
