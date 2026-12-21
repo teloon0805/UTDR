@@ -49,7 +49,7 @@
 <a id="next-session"></a>
 ## 当前小节，从单图检测结果读代码
 
-学习者已答对固定条件下找对 3 个、人工标注有 5 个时的召回率为 60%。当前为 4 个教学预测框补上置信度，观察调整门槛时产生的各组精确率与召回率，接到 P-R 曲线和 AP。先前关于 BatchNorm 的阅读位置保留在下面。[P-R 曲线教学例子](../object_detection/yolov5/16-first-clean-detection.md#precision-recall-curve)
+当前由同一类别的 P-R 曲线读到 AP，用 5 个真实目标、4 个教学预测框演示 `compute_ap` 与 `AP@0.50` 的含义。理解后再接多个类别和多个 IoU 门槛的汇总。先前关于 BatchNorm 的阅读位置保留在下面。 [AP 教学图与源码](../object_detection/yolov5/16-first-clean-detection.md#average-precision)
 
 ### 网络结构回查，BatchNorm 怎样调整特征值
 

@@ -174,3 +174,24 @@ recall = correctly_found / annotated_total  # 0.2，也就是 20%
 ```
 
 在前表中，置信度门槛由 0.85 降为 0.75 时，新纳入的 0.80 框没有匹配到真实目标。正确检出的目标个数仍为 1，人工标注还是 5 个，因此召回率仍为 1/5。此处继续用前表的教学数据。源码对应 `tpc / (n_l + eps)`，其中 `tpc` 为累计正确预测数，`n_l` 为这一类的人工标注总数。 [metrics.py 第 68 行](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/utils/metrics.py#L68)
+
+<a id="average-precision"></a>
+## AP 将不同置信度门槛下的结果汇总成一个数
+
+沿用 5 个同类真实目标和 4 个教学预测框，固定用 IoU 0.50 判断预测框能否匹配到真实标注。依次纳入不同置信度的框，得到几组精确率和召回率。图中的橙点来自上一节的表，横轴是召回率，纵轴是精确率。
+
+![精确率与召回率曲线。橙点是教学数据，蓝色阴影是 YOLOv5 v7.0 用于计算 AP 的面积](../../assets/images/yolov5-pr-ap-example.png)
+
+YOLOv5 对同一类别、同一 IoU 匹配门槛下的 P-R 曲线调用 `compute_ap`。索引 `ci` 对应类别，`j` 对应 IoU 匹配门槛。 [metrics.py 第 75–77 行](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/utils/metrics.py#L75-L77)
+
+```python
+ap[ci, j], mpre, mrec = compute_ap(recall[:, j], precision[:, j])
+```
+
+在这个固定版本中，函数先补齐端点，把精确率调整成从该召回率往后能达到的最高精确率，再对插值结果计算面积。图中的蓝线对应积分时用到的曲线，右侧斜线延伸到召回率为 1、精确率为 0 的补充端点。这组教学框实际对应的橙点中，最高召回率为 60%。 [metrics.py 第 98–123 行](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/utils/metrics.py#L98-L123)
+
+助手从固定源码提取并在教学数组上执行 `compute_ap`，输入召回率 `[0.2,0.2,0.4,0.6]` 和精确率 `[1,0.5,2/3,0.75]`，得到 AP 为 `0.64875`。蓝线与阴影由该函数使用的 101 个插值点生成。这是教学数组的计算结果。
+
+`AP@0.50` 中的 `0.50` 是固定的 IoU 匹配门槛。置信度逐步纳入、形成曲线上的多个点。 [val.py 第 162 行](https://github.com/ultralytics/yolov5/blob/915bbf294bb74c859f0b41f1c23bc395014ea679/val.py#L162)
+
+小核对只读记号。看到 `AP@0.75` 时，0.75 指置信度门槛还是 IoU 匹配门槛？预期 IoU 匹配门槛，用户待答。
