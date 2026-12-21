@@ -49,7 +49,7 @@
 <a id="next-session"></a>
 ## 当前小节，从单图检测结果读代码
 
-学习者已答对固定条件下正确找到 3 个、人工标注有 5 个时的召回率为 60%。当前补上模型报出 4 个框的教学条件，用同样的 3 个正确匹配计算精确率，先分清两个分母再接 AP。先前关于 BatchNorm 的阅读位置保留在下面。[精确率与召回率](../object_detection/yolov5/16-first-clean-detection.md#precision-and-recall)
+学习者已答对固定条件下找对 3 个、人工标注有 5 个时的召回率为 60%。当前为 4 个教学预测框补上置信度，观察调整门槛时产生的各组精确率与召回率，接到 P-R 曲线和 AP。先前关于 BatchNorm 的阅读位置保留在下面。[P-R 曲线教学例子](../object_detection/yolov5/16-first-clean-detection.md#precision-recall-curve)
 
 ### 网络结构回查，BatchNorm 怎样调整特征值
 
