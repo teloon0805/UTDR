@@ -51,6 +51,8 @@
 
 学习者反馈上一次 AP 讲解未看懂，当前回到一个目标类别的 5 个标注，用两档置信度分别数正确检出与漏掉的目标。首先理解单档结果与多档汇总的用途，再回查 AP 曲线与代码。先前关于 BatchNorm 的阅读位置保留在下面。 [AP 入门问答](../object_detection/yolov5/16-first-clean-detection.md#why-use-ap)
 
+学习者希望开始读论文。现在可以把摘要和引言与目标检测评估并行阅读。先用单图检测结果理解原始图像的基线，后续补 AP 与 mAP 以及表格中的对照条件。 [论文阅读起点](../object_detection/yolov5/16-first-clean-detection.md#start-reading-appa)
+
 ### 网络结构回查，BatchNorm 怎样调整特征值
 
 2026-12-20 学习者答对 `c2=16` 时每个输出位置有 16 个特征值。现在跟着 `forward()` 的顺序读 `self.bn`，先用 `[1,3]` 理解一个通道怎样减平均值和调整数值尺度，再回到首层 `[1,32,320,320]`。之后按反馈读激活模块。需要复习时可回查[输出通道的来源](../object_detection/yolov5/12-first-conv-step-by-step.md#conv-output-channels)和[形状基础](../object_detection/yolov5/12-first-conv-step-by-step.md#shape-basics)。[BatchNorm 本节笔记](../object_detection/yolov5/15-batchnorm-per-channel.md)

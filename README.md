@@ -14,6 +14,8 @@
 
 用 5 个真实目标的教学例子，先数两档置信度下报了几个框、正确找回几个、漏了几个，再理解 AP 为何汇总多组结果。学习者反馈能听懂这种讲法，具体核对题待答。 [AP 入门问答](object_detection/yolov5/16-first-clean-detection.md#why-use-ap)
 
+当前用原始教学图说明检测基线，并从研究问题开始读论文摘要。后续再结合结果表理解 mAP。 [论文阅读起点](object_detection/yolov5/16-first-clean-detection.md#start-reading-appa)
+
 2026-12-20 补充[这一轮的结束点与剩余范围](docs/yolov5-study-plan.md#finish-line)。以读通核心流程、完成一次小型训练与验证、解释实际结果作为本轮收尾，时间预算按当前基础与可用学习时间粗估。
 
 | 手头有什么 | 可以拿它做什么 |
