@@ -12,7 +12,7 @@
 
 **实践进度 · 从置信度门槛读到 P-R 曲线**
 
-当前沿用 5 个真实目标、4 个预测框的教学例子，从高分到低分纳入预测，逐步算出精确率和召回率。每组门槛对应 P-R 曲线上的一个点，接着可以理解 AP。[P-R 曲线教学例子](object_detection/yolov5/16-first-clean-detection.md#precision-recall-curve)
+当前沿用 5 个真实目标、4 个预测框的教学例子。根据学习者追问，先弄清正确检出的 1 个是数量，除以 5 个真实目标后得到的 20% 是召回率，再回到 P-R 曲线和 AP。 [召回率问答](object_detection/yolov5/16-first-clean-detection.md#recall-count-vs-rate)
 
 2026-12-20 补充[这一轮的结束点与剩余范围](docs/yolov5-study-plan.md#finish-line)。以读通核心流程、完成一次小型训练与验证、解释实际结果作为本轮收尾，时间预算按当前基础与可用学习时间粗估。
 
